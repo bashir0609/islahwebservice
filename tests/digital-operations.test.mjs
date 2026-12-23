@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {operations, operationsProjects} from '../src/data/digital-operations.ts';
+import {STATIC_PUBLIC_PATHS, REVIEWED_REDIRECTS} from '../src/content/routes.mjs';
+import {readFileSync} from 'node:fs';
+test('WordPress-first operations routes are unique, in sitemap and not redirected',()=>{
+ const paths=operations.map(item=>'/'+item.id); assert.equal(paths.length,9); assert.equal(new Set(paths).size,paths.length); assert.ok(paths.includes('/wordpress-technical-support'));assert.ok(paths.includes('/google-ads-management'));assert.ok(paths.every(p=>STATIC_PUBLIC_PATHS.includes(p))); assert.ok(paths.every(p=>!REVIEWED_REDIRECTS.some(r=>r.source===p)));
+ assert.ok(STATIC_PUBLIC_PATHS.includes('/b2b-prospect-research'));assert.ok(STATIC_PUBLIC_PATHS.includes('/cold-email-marketing')); assert.ok(STATIC_PUBLIC_PATHS.includes('/request-sample'));assert.equal(new Set(STATIC_PUBLIC_PATHS).size,STATIC_PUBLIC_PATHS.length);
+});
+test('service content has concrete deliverables, boundaries and distinct metadata',()=>{
+ assert.equal(new Set(operations.map(x=>x.title)).size,operations.length); assert.equal(new Set(operations.map(x=>x.intro)).size,operations.length); for(const service of operations){assert.equal(service.items.length,3);assert.ok(service.outcome);assert.ok(service.boundary);}
+ assert.ok(operationsProjects.every(x=>x.href.startsWith('https://')&&!x.href.includes('github.com')));
+});
+test('operations page uses existing enquiry endpoint without new form mutations',()=>{ const source=readFileSync('src/components/OperationsHome.astro','utf8');assert.ok(source.includes('/free-consultation'));assert.ok(source.includes('/b2b-prospect-research'));assert.ok(source.includes('/cold-email-marketing'));const routes=JSON.parse(readFileSync('vercel.json','utf8'));assert.deepEqual(routes.redirects,REVIEWED_REDIRECTS.map(({source,destination,status})=>({source,destination,statusCode:status})));});
+
+test('legacy research and outbound pricing remains directly accessible',()=>{
+ const target='research-outbound-pricing';
+ const pricing=readFileSync('src/pages/[slug].astro','utf8');
+ assert.ok(pricing.includes('id="'+target+'" open'));
+ assert.equal(pricing.split('id="'+target+'"').length,2);
+ for(const path of ['src/components/ServicePage.astro','src/components/OfferPage.astro','src/data/page-details.ts','src/data/offers.ts']){
+   assert.ok(readFileSync(path,'utf8').includes('/pricing#'+target),path);
+ }
+ assert.ok(readFileSync('src/components/OperationsPage.astro','utf8').includes('href="#'+target+'"'));
+ assert.ok(pricing.includes('href="/request-sample"'));
+});

@@ -123,11 +123,11 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
         <label>
           What would you like to discuss?
           <select value={selectedKind} onChange={(event) => setSelectedKind(event.target.value as EnquiryKind)} disabled={state === 'pending'}>
-            <option value="contact">General enquiry</option>
+            <option value="contact">WordPress and digital operations support</option>
             <option value="setup">One-Time Outbound Setup</option>
             <option value="management">Ongoing Campaign Management</option>
             <option value="research">Prospect research & enrichment sample</option>
-            <option value="consultation">Outbound strategy consultation</option>
+            <option value="consultation">Digital operations consultation</option>
           </select>
         </label>
       ) : null}
@@ -167,7 +167,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
               ? 'Tell us about your target accounts, required volume, and sales team capacity for handling leads…'
               : selectedKind === 'research'
               ? 'Describe your ideal customer profile: target industry, geography, company size, and decision-maker job titles…'
-              : 'Share your business context, current outbound challenges, or project goals…'
+              : 'Share your website URL, technical problem, expected behavior, marketing goal or project requirements. Do not include passwords or sensitive data…'
           }
           disabled={state === 'pending'}
         />

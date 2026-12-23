@@ -37,7 +37,7 @@ try {
     return url.origin === 'http://127.0.0.1:4329' ? route.continue() : route.abort();
   });
   const origin = 'http://127.0.0.1:4329';
-  const routes = ['/', '/services', '/pricing', '/request-sample', '/cold-email-marketing', '/industries/saas', '/privacy-policy', '/one-time-setup', '/ongoing-management', '/contact'];
+  const routes = ['/', '/services', '/pricing', '/request-sample', '/cold-email-marketing', '/industries/saas', '/privacy-policy', '/one-time-setup', '/ongoing-management', '/contact', '/wordpress-technical-support', '/google-ads-management', '/portfolio', '/analytics-conversion-tracking'];
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of routes) {
@@ -61,14 +61,25 @@ try {
   assert.ok(await page.locator('.mobile-nav nav a').first().isVisible());
   await page.locator('.mobile-nav summary').click();
   const accessibilityFailures = [];
-  for (const path of ['/', '/request-sample', '/pricing', '/cold-email-marketing']) {
+  for (const path of ['/', '/request-sample', '/pricing', '/cold-email-marketing', '/wordpress-technical-support', '/google-ads-management']) {
     await page.goto(origin + path);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     for (const v of results.violations) accessibilityFailures.push({ path, id: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) });
   }
-  await page.goto(origin + '/pricing');
-  await page.locator('.faq summary').first().click();
-  assert.ok(await page.locator('.faq details').first().getAttribute('open') !== null);
+  await page.goto(origin);
+  await page.locator('.ops-faq summary').first().click();
+  assert.ok(await page.locator('.ops-faq details').first().getAttribute('open') !== null);
+  // Preserve the secondary buyer journey without a second form submission or live request.
+  await page.goto(origin + '/b2b-prospect-research');
+  await page.getByRole('link', { name: 'Research & Enrichment Pricing', exact: true }).click();
+  assert.equal(new URL(page.url()).hash, '#research-outbound-pricing');
+  const legacyPricing = page.locator('#research-outbound-pricing');
+  assert.equal(await legacyPricing.evaluate(el => el.open), true);
+  await legacyPricing.getByRole('link', { name: 'Request a Free Prospect Sample', exact: true }).first().click();
+  assert.equal(new URL(page.url()).pathname, '/request-sample');
+  await page.goto(origin + '/wordpress-technical-support');
+  await page.getByRole('link', { name: 'Discuss your project', exact: false }).click();
+  assert.equal(new URL(page.url()).pathname, '/free-consultation');
   await page.goto(origin + '/request-sample');
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
   await page.getByRole('textbox', { name: 'Name', exact: false }).fill('Preview Example');
@@ -91,18 +102,18 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(origin);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-    assert.equal(await page.locator('.hero-copy').evaluate(el => getComputedStyle(el).animationName), 'none');
-    assert.equal(await page.locator('.dashboard-shell').evaluate(el => getComputedStyle(el).transform), 'none');
+    assert.equal(await page.locator('.ops-hero-copy').evaluate(el => getComputedStyle(el).animationName), 'none');
+    assert.equal(await page.locator('.ops-ticket').evaluate(el => getComputedStyle(el).transform), 'none');
   await page.screenshot({ path: 'artifacts/home-desktop.png', fullPage: true });
-  await page.locator('.reference-hero').screenshot({ path: 'artifacts/hero-desktop.png' });
+  await page.locator('.ops-hero').screenshot({ path: 'artifacts/hero-desktop.png' });
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.screenshot({ path: 'artifacts/home-tablet.png', fullPage: true });
-  await page.locator('.reference-hero').screenshot({ path: 'artifacts/hero-tablet.png' });
+  await page.locator('.ops-hero').screenshot({ path: 'artifacts/hero-tablet.png' });
   await page.setViewportSize({ width: 375, height: 900 });
   await page.screenshot({ path: 'artifacts/home-mobile.png', fullPage: true });
-  await page.locator('.reference-hero').screenshot({ path: 'artifacts/hero-mobile.png' });
+  await page.locator('.ops-hero').screenshot({ path: 'artifacts/hero-mobile.png' });
   assert.deepEqual(accessibilityFailures, [], 'Accessibility violations across tested routes');
-  console.log('PASS: 50 route/viewport checks; menu, FAQ, intercepted UI mock form (not backend/CAPTCHA verification), missing-route 404; zero browser exceptions; axe WCAG A/AA checks on four routes. External requests blocked.');
+  console.log('PASS: route/viewport checks; menu, FAQ, intercepted UI mock form (not backend/CAPTCHA verification), missing-route 404; zero browser exceptions; axe WCAG A/AA checks on selected routes. External requests blocked.');
 } finally {
   clearTimeout(deadline);
   await browser?.close();

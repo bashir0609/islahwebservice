@@ -32,13 +32,13 @@ const ctaConfig: Record<string, { href: string; label: string; secondaryHref: st
   'b2b-prospect-research': {
     href: '/request-sample',
     label: 'Request a Prospect Sample',
-    secondaryHref: '/pricing',
+    secondaryHref: '/pricing#research-outbound-pricing',
     secondaryLabel: 'Research & Enrichment Pricing',
   },
   'contact-enrichment': {
     href: '/free-consultation',
     label: 'Request Enrichment Scope',
-    secondaryHref: '/pricing',
+    secondaryHref: '/pricing#research-outbound-pricing',
     secondaryLabel: 'Enrichment Pricing & Scope',
   },
   'email-infrastructure': {
@@ -175,7 +175,7 @@ const related = detail.relatedSlugs
         <tbody>{detail.cleanupChecks.map(item => <tr><th scope="row">{item.field}</th><td>{item.description}</td></tr>)}</tbody>
       </table>
       <p>Use our guides to <a href="/blog/contact-enrichment-guide">contact enrichment workflows</a>, <a href="/blog/email-verification-guide">email verification status</a> and <a href="/blog/what-is-b2b-data-enrichment-complete-guide-for-sales-teams">company and contact data enrichment</a> when deciding which fields need work.</p>
-      <p>Describe your record count, column names and missing fields to <a href="/free-consultation">discuss an enrichment scope</a>, or <a href="/pricing">review the pricing model</a>. If you need new companies discovered beyond your existing list, compare <a href="/b2b-prospect-research">B2B prospect research</a>.</p>
+      <p>Describe your record count, column names and missing fields to <a href="/free-consultation">discuss an enrichment scope</a>, or <a href="/pricing#research-outbound-pricing">review the pricing model</a>. If you need new companies discovered beyond your existing list, compare <a href="/b2b-prospect-research">B2B prospect research</a>.</p>
     </section>}
 
     <section class="service-section split-service" aria-labelledby="benefits-title">
@@ -242,7 +242,7 @@ const related = detail.relatedSlugs
       <div>
         <p class="eyebrow">COMMON QUESTIONS</p>
         <h2 id="faq-title">What to know before you enquire.</h2>
-        <p>Compare <a href="/pricing">engagement models and pricing scope</a> before enquiring. Scope, responsibilities, third-party costs and deliverables are confirmed in writing before work begins.</p>
+        <p>Compare <a href="/pricing#research-outbound-pricing">engagement models and pricing scope</a> before enquiring. Scope, responsibilities, third-party costs and deliverables are confirmed in writing before work begins.</p>
       </div>
       <FAQ items={detail.faqs} />
     </section>

@@ -1,17 +1,16 @@
 export const site = {
   name: 'Islah Web Service',
   canonical: 'https://www.islahwebservice.com',
-  headline: 'B2B Lead Generation & Cold Email Outreach Services',
-  subheading: 'Order manually researched B2B lead lists, decision-maker research, CRM enrichment or existing list cleaning independently. Outbound setup and campaign management are also available.',
+  headline: 'WordPress & Digital Operations Support',
+  subheading: 'WordPress technical support, website development, SEO, analytics, Google Ads and ongoing digital operations. Prospect research and cold email remain available.',
 };
 
 export const primaryNav = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
-  { label: 'Industries', href: '/industries' },
-  { label: 'Case Studies', href: '/portfolio' },
+  { label: 'Our Work', href: '/portfolio' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'About Us', href: '/about' },
+  { label: 'About', href: '/about' },
 ];
 
 export interface ServiceItem {
@@ -283,10 +282,10 @@ export const enquiryPages = [
   {
     slug: 'contact',
     kind: 'contact',
-    metaTitle: 'Contact Us | B2B Lead Generation | Islah Web Service',
-    title: 'Contact Us About B2B Lead Generation & Outbound Systems',
-    description: 'Share whether you need One-Time Outbound Setup, Ongoing Campaign Management, or custom B2B Prospect Research. We respond within one business day.',
-    tips: ['Your business model and offer', 'Target markets and geographies', 'Preferred engagement model (Setup, Management, or Data)'],
+    metaTitle: 'Contact | WordPress & Digital Operations Support | Islah Web Service',
+    title: 'Tell us what you need help with.',
+    description: 'Share your website issue, development project, SEO, analytics, paid search or digital operations requirements. Prospect research and outbound support enquiries are also welcome.',
+    tips: ['Your website URL and the issue or goal', 'What you have tried so far, if relevant', 'The service you need and desired timeline'],
   },
   {
     slug: 'request-sample',
@@ -299,9 +298,9 @@ export const enquiryPages = [
   {
     slug: 'free-consultation',
     kind: 'consultation',
-    metaTitle: 'B2B Outbound Lead Gen Consultation | Islah Web Service',
-    title: 'Request a B2B Lead Generation Consultation',
-    description: 'Tell us whether you need a cold email system set up, ongoing campaign management, or a custom prospect list. We’ll review your goals and follow up to discuss the scope.',
-    tips: ['The service you’re interested in', 'Your target companies, markets, and roles', 'Your current outreach setup or research needs'],
+    metaTitle: 'Request a WordPress & Digital Operations Consultation | Islah Web Service',
+    title: 'Discuss your digital operations project.',
+    description: 'Tell us about the problem you want to fix or the project you want to build. We will review your requirements and follow up to agree the scope.',
+    tips: ['Website URL or current systems', 'The problem, required change, or marketing goal', 'Timeline and any relevant access constraints'],
   },
 ] as const;

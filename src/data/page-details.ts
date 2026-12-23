@@ -28,7 +28,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   'b2b-prospect-research': {
     audience: 'For sales leaders, founders, and growth teams who need accurate, criteria-matched B2B accounts and relevant decision-maker records—without relying on bloated, generic database exports.',
     availability: 'Choose Standalone Prospect Research when your internal team manages outreach and needs clean, verified account lists. Scope a project or recurring delivery by market, required fields, and volume; technical setup and sending are separate models.',
-    engagementLink: { href: '/pricing', label: 'Compare Prospect Research pricing models' },
+    engagementLink: { href: '/pricing#research-outbound-pricing', label: 'Compare Prospect Research pricing models' },
     industryLink: { href: '/industries/saas', label: 'SaaS & Technology targeting criteria' },
     caseStudyLink: { href: '/portfolio/b2b-prospect-research-fintech-software', label: 'FinTech Software Prospect Research Case Study' },
     problemTitle: 'Turn a broad market definition into a scoped prospect research brief.',
@@ -92,7 +92,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   'contact-enrichment': {
     audience: 'For revenue teams with existing customer, inbound, or legacy CRM records that suffer from missing fields, outdated titles, inconsistent formatting, or duplicate entries.',
     availability: 'Order contact enrichment or list cleaning as separate standalone projects when you already hold the records. Neither requires an outreach package. Pricing depends on dataset size, fields to research, matching rules, and cleanup requirements; net-new discovery is scoped separately.',
-    engagementLink: { href: '/pricing', label: 'Compare scoped data-service pricing' },
+    engagementLink: { href: '/pricing#research-outbound-pricing', label: 'Compare scoped data-service pricing' },
     industryLink: { href: '/industries/recruitment', label: 'Recruitment & Staffing employer-data criteria' },
     caseStudyLink: { href: '/portfolio/professional-services-contact-enrichment', label: 'Professional Services Contact Enrichment Case Study' },
     problemTitle: 'Improve the value and utility of the database you already own.',

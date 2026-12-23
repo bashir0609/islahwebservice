@@ -5,12 +5,12 @@ export const STATIC_PUBLIC_PATHS = Object.freeze([
   '/industries/professional-services', '/industries/real-estate', '/industries/recruitment',
   '/industries/saas', '/ongoing-management', '/one-time-setup', '/portfolio', '/pricing',
   '/privacy-policy', '/request-sample', '/services', '/terms',
+  '/wordpress-technical-support', '/wordpress-design-development', '/wordpress-plugin-development', '/woocommerce-support', '/website-performance', '/technical-seo', '/analytics-conversion-tracking', '/google-ads-management', '/digital-operations-support',
 ]);
 
 export const REVIEWED_REDIRECTS = Object.freeze([
   {source: '/feed.xml', destination: '/blog/rss.xml', status: 308},
   {source: '/feed', destination: '/blog/rss.xml', status: 308},
-  {source: '/technical-seo', destination: '/b2b-prospect-research', status: 301},
   {source: '/why-us', destination: '/about', status: 301},
   {source: '/b2b-lead-generation', destination: '/b2b-prospect-research', status: 301},
   {source: '/decision-maker-research', destination: '/b2b-prospect-research', status: 301},

@@ -1,0 +1,33 @@
+---
+import { operationsFaqs } from '../data/digital-operations';
+import OperationsCards from './OperationsCards.astro';
+import OperationsProjects from './OperationsProjects.astro';
+import '../styles/digital-operations.css';
+---
+<div class="ops-home">
+  <section class="ops-hero container" aria-labelledby="ops-title">
+    <div class="ops-hero-copy">
+      <p class="ops-kicker"><span></span> DIGITAL OPERATIONS SUPPORT</p>
+      <h1 id="ops-title">WordPress support. <em>Digital operations, connected.</em></h1>
+      <p class="ops-lead">WordPress technical support, website development, SEO, analytics and paid search, working together. Get a practical technical partner who can diagnose, fix, build and optimize.</p>
+      <div class="ops-actions"><a class="ops-button" href="/free-consultation">Discuss your problem <span aria-hidden="true">↗</span></a><a class="ops-button secondary" href="/services">Explore services</a></div>
+      <ul class="ops-proof" aria-label="Working principles"><li>10 years of WordPress experience</li><li>Evidence-led fixes</li></ul>
+    </div>
+    <aside class="ops-ticket" aria-label="Illustrative support workflow">
+      <div class="ops-ticket-top"><span>ISLAH / TECHNICAL DESK</span><span class="ops-chip">How we work</span></div>
+      <p class="ops-ticket-title">From issue to resolution.</p><p>One coordinated workflow across your digital systems.</p>
+      <ol><li><span>01</span><div><strong>Diagnose the issue</strong><small>Identify the cause, not just the symptom.</small></div><b aria-hidden="true">◎</b></li><li><span>02</span><div><strong>Agree the fix</strong><small>Clear scope, cost and access.</small></div><b aria-hidden="true">↗</b></li><li><span>03</span><div><strong>Implement &amp; verify</strong><small>Check the real customer journey.</small></div><b aria-hidden="true">✓</b></li></ol>
+      <div class="ops-ticket-foot"><span>Website</span><span>Search</span><span>Analytics</span><span>Paid search</span></div>
+    </aside>
+  </section>
+  <section class="ops-band" aria-label="Support areas"><div class="container"><span>WordPress</span><span>WooCommerce</span><span>GA4 / GTM</span><span>Search Console</span><span>Google Ads</span><span>API integrations</span></div></section>
+  <section class="container ops-section" aria-labelledby="services-title">
+    <div class="ops-section-head"><div><p class="ops-kicker">THE RIGHT HELP FOR YOUR BUSINESS</p><h2 id="services-title">Fix, build and grow.</h2></div><p>Start with one issue or bring all your digital operations together under one agreed support plan.</p></div>
+    <OperationsCards />
+  </section>
+  <section class="container ops-secondary" aria-labelledby="secondary-services"><div><p class="ops-kicker">ALSO AVAILABLE</p><h2 id="secondary-services">B2B research &amp; outbound support.</h2><p>Need target-account research, CRM contact enrichment or a client-controlled cold email system? These specialist services remain available alongside our core digital operations support.</p></div><div class="ops-secondary-links"><a href="/b2b-prospect-research">Prospect research &amp; list building ↗</a><a href="/contact-enrichment">CRM contact enrichment ↗</a><a href="/cold-email-marketing">Cold email strategy ↗</a><a href="/ongoing-management">Managed outreach ↗</a></div></section>
+  <section class="ops-work"><div class="container ops-section"><div class="ops-section-head"><div><p class="ops-kicker">SELECTED WORK</p><h2>Real projects. Practical solutions.</h2></div><a class="ops-text-link" href="/portfolio">View our work ↗</a></div><OperationsProjects /></div></section>
+  <section class="container ops-section ops-how"><div><p class="ops-kicker">SUPPORT WITHOUT GUESSWORK</p><h2>One partner. A clear plan.</h2><p>When a website, booking system, search campaign and tracking setup depend on each other, fixing only one part is not enough. We'll identify the dependency and define an actionable plan.</p><a class="ops-button" href="/digital-operations-support">Explore ongoing support ↗</a></div><div class="ops-steps"><article><h3>01 / Diagnose</h3><p>Review what is happening and what should happen; establish a reliable baseline.</p></article><article><h3>02 / Prioritize</h3><p>Agree the scope, access, deliverables and acceptance criteria.</p></article><article><h3>03 / Deliver</h3><p>Apply the right changes, verify the outcome and document the handoff.</p></article></div></section>
+  <section class="container ops-section"><p class="ops-kicker">COMMON QUESTIONS</p><h2>Before we get started.</h2><div class="ops-faq">{operationsFaqs.map(item => <details><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div></section>
+  <section class="container ops-final"><div><p class="ops-kicker">LET'S GET TO WORK</p><h2>Tell us what's not working.</h2><p>Share the issue, website URL or next project. We’ll work out the most useful next step together.</p></div><a class="ops-button" href="/free-consultation">Request a consultation ↗</a></section>
+</div>

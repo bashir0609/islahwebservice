@@ -1,5 +1,6 @@
 ---
-import { services, industries } from '../data/site';
+import { services } from '../data/site';
+import { operations } from '../data/digital-operations';
 ---
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -7,24 +8,24 @@ import { services, industries } from '../data/site';
       <a href="/" class="brand" aria-label="Islah Web Service home">
         <img class="brand-logo" src="/Islah-logo-90.png" srcset="/Islah-logo-90.png 90w, /Islah-logo-180.png 180w, /Islah-logo.png 300w" sizes="90px" width="300" height="100" alt="Islah Web Service" />
       </a>
-      <p>Research-backed B2B lead generation and outbound email systems. Choose One-Time Outbound Setup, Ongoing Campaign Management, or custom B2B Prospect Research.</p>
+      <p>WordPress engineering and complete digital operations support, including SEO, analytics, Google Ads and established prospect research and cold email services.</p>
       <nav aria-label="Profiles">
-        <a href="https://www.linkedin.com/in/bashir0609" rel="external">Bashir Ahmed on LinkedIn ↗</a>
+        <a href="https://github.com/bashir0609" rel="external">Bashir Ahmed on GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/bashir0609" rel="external">LinkedIn ↗</a>
         <a href="https://www.upwork.com/agencies/1072020932430516224/" rel="external">Agency Profile ↗</a>
       </nav>
     </div>
     <div>
-      <h2>Outbound Services</h2>
-      <nav aria-label="Services">
-        <a href="/one-time-setup"><strong>One-Time Outbound Setup</strong></a>
-        <a href="/ongoing-management"><strong>Ongoing Management</strong></a>
-        {services.map((service) => <a href={'/' + service.slug}>{service.title}</a>)}
+      <h2>Digital Operations</h2>
+      <nav aria-label="Digital operations services">
+        {operations.map(item => <a href={'/' + item.id}>{item.title}</a>)}
       </nav>
     </div>
     <div>
-      <h2>Industries</h2>
-      <nav aria-label="Industries">
-        {industries.map((industry) => <a href={'/industries/' + industry.slug}>{industry.title}</a>)}
+      <h2>Research &amp; Outbound</h2>
+      <nav aria-label="Research and outbound services">
+        {services.map(service => <a href={'/' + service.slug}>{service.title}</a>)}
+        <a href="/one-time-setup">One-Time Outbound Setup</a><a href="/ongoing-management">Ongoing Management</a><a href="/industries">Research by industry</a>
       </nav>
     </div>
     <div>
@@ -36,7 +37,7 @@ import { services, industries } from '../data/site';
         <a href="/portfolio">Case studies</a>
         <a href="/contact">Contact</a>
         <a href="/request-sample">Request a sample</a>
-        <a href="/free-consultation">Book a call</a>
+        <a href="/free-consultation">Request consultation</a>
         <a href="/privacy-policy">Privacy</a>
         <a href="/terms">Terms</a>
       </nav>

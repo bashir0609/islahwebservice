@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { parseDocument } from 'htmlparser2';
 import {exportContent} from './content-export.mjs';
 import {REVIEWED_REDIRECTS} from '../src/content/routes.mjs';
+import { operations } from '../src/data/digital-operations.ts';
 const root = resolve('.vercel/output/static');
 async function walk(dir) {
   const files = [];
@@ -44,7 +45,7 @@ for (const [path, nodes] of pages) {
       assert.ok(graph.some(node => node['@type'] === 'Organization'), `${path}: organization schema`);
       assert.ok(graph.some(node => node['@type'] === 'WebSite'), `${path}: website schema`);
       assert.ok(graph.some(node => node['@type'] === 'WebPage' && node.url === canonical), `${path}: webpage schema canonical`);
-      if (['/b2b-prospect-research', '/contact-enrichment', '/email-infrastructure', '/cold-email-marketing', '/campaign-management', '/appointment-setting'].includes(path)) {
+      if (['/b2b-prospect-research', '/contact-enrichment', '/email-infrastructure', '/cold-email-marketing', '/campaign-management', '/appointment-setting', ...operations.map(item => '/' + item.id)].includes(path)) {
         assert.ok(graph.some(node => node['@type'] === 'Service' && node.url === canonical), `${path}: service schema`);
       }
     }
@@ -59,25 +60,25 @@ for (const [path, nodes] of pages) {
   for (const image of tag('img')) assert.ok(Object.hasOwn(image.attribs, 'alt'), `${path}: missing alt`);
 }
 const home = pages.get('/');
-assert.equal(text(home.find(n => n.name === 'h1')).replace(/\s+/g, ' ').trim(), 'B2B Lead Generation & Cold Email Outreach Services');
-const hero = elements(home.find(n => n.attribs?.['aria-labelledby'] === 'hero-title'));
+assert.equal(text(home.find(n => n.name === 'h1')).replace(/\s+/g, ' ').trim(), 'WordPress support. Digital operations, connected.');
+const hero = elements(home.find(n => n.attribs?.['aria-labelledby'] === 'ops-title'));
 for (const [label, href] of [
-  ['Discuss Your Project', '/free-consultation'],
-  ['Request a Free Prospect Sample', '/request-sample'],
+  ['Discuss your problem', '/free-consultation'],
+  ['Explore services', '/services'],
 ]) {
   assert.ok(hero.some(n => n.name === 'a' && n.attribs.href === href && text(n).startsWith(label)), `Missing homepage CTA: ${label}`);
 }
-const featuredCaseStudy = home.find(n => n.attribs?.['aria-labelledby'] === 'featured-case-title');
-assert.ok(featuredCaseStudy, 'Homepage must feature a published case study');
+const selectedWork = home.find(n => n.attribs?.class?.includes('ops-project-grid'));
+assert.ok(selectedWork, 'Homepage must feature selected public projects');
+assert.ok(home.some(n => n.name === 'a' && n.attribs.href === '/b2b-prospect-research'), 'Secondary research service must remain accessible');
+assert.ok(home.some(n => n.name === 'a' && n.attribs.href === '/cold-email-marketing'), 'Secondary cold email service must remain accessible');
+for (const service of operations) assert.ok(pages.has('/' + service.id), 'Missing operations route ' + service.id);
 for (const path of ['/contact', '/request-sample', '/free-consultation']) {
   const nodes = pages.get(path);
   assert.ok(nodes.some(node => node.name === "form"), `${path}: functional form must render in builds`);
   assert.ok(nodes.some(node => node.name === 'a' && node.attribs.href?.startsWith('mailto:hello@islahwebservice.com')), `${path}: verified email contact missing`);
 }
-const dashboard = home.find(n => n.name === 'figure' && n.attribs['data-md-exclude'] === 'true');
-assert.ok(dashboard, 'Dashboard must be excluded from future machine extraction');
-assert.ok(home.indexOf(featuredCaseStudy) < home.indexOf(dashboard), 'Published case study should precede the dashboard illustration');
-assert.ok(text(dashboard).includes('fictional data, not Islah results'), 'Illustration disclosure must remain adjacent to demo data');
+assert.ok(home.some(n => n.attribs?.['aria-label'] === 'Illustrative support workflow'), 'Illustrative workflow must be labelled');
 const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
 const sitemapPaths = [...sitemap.matchAll(/<loc>https:\/\/www\.islahwebservice\.com([^<]*)<\/loc>/g)].map(match => match[1] || '/');
 assert.equal(new Set(sitemapPaths).size, sitemapPaths.length, 'duplicate sitemap routes');

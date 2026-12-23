@@ -3,24 +3,27 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import {listOfflinePublishedBlogs} from '../../content/offline.mjs';
 const posts = await listOfflinePublishedBlogs();
+const technicalPosts = posts.filter(post => post.tags.includes('WordPress'));
+const researchPosts = posts.filter(post => !post.tags.includes('WordPress'));
 ---
-<SiteLayout title="WordPress & Digital Operations Resources | Islah Web Service" description="Find WordPress technical support resources, website performance, SEO and conversion tracking services, plus our established B2B research and outbound guides.">
+<SiteLayout title="WordPress & Digital Operations Resources | Islah Web Service" description="Practical WordPress troubleshooting guides covering critical errors, plugin conflicts, failed updates, WooCommerce checkout and contact form email issues.">
   <div class="container">
     <Breadcrumb items={[{label: 'Blog'}]} />
     <header class="page-hero">
       <p class="eyebrow">THE ISLAH JOURNAL</p>
       <h1>WordPress &amp; digital operations resources.</h1>
-      <p>Start with technical support, website performance, technical SEO and marketing measurement. Our existing research and outbound guides remain available in the library below.</p>
+      <p>Learn how to diagnose and resolve real WordPress, WooCommerce and digital operations problems. Our specialist research and outbound guides remain available below.</p>
     </header>
+    <section id="wordpress-guides" class="section compact" aria-labelledby="wordpress-guides-title"><div class="section-heading"><div><p class="eyebrow">WORDPRESS GUIDES</p><h2 id="wordpress-guides-title">Fix the problem, not just the symptom.</h2></div><p>{technicalPosts.length} practical troubleshooting guides.</p></div><div class="grid three blog-grid">{technicalPosts.map(post => <article class="card blog-card"><p class="eyebrow">{post.tags.slice(0, 2).join(' · ')}</p><h3><a href={`/blog/${post.slug}`}>{post.title}</a></h3><p>{post.excerpt}</p><p class="blog-meta">{post.publishedAt && <time datetime={post.publishedAt}>{post.publishedAt.slice(0,10)}</time>}{post.readTime && <span>{post.readTime} min read</span>}</p><a class="text-link" href={`/blog/${post.slug}`}>Read article <span aria-hidden="true">↗</span></a></article>)}</div></section>
     <section class="section compact" aria-labelledby="technical-resources"><div class="section-heading"><div><p class="eyebrow">OUR PRIMARY FOCUS</p><h2 id="technical-resources">Find technical support for your website.</h2></div><p>Explore the issues we diagnose and the work we can undertake.</p></div><div class="grid three blog-grid"><article class="card blog-card"><h3><a href="/wordpress-technical-support">WordPress technical support</a></h3><p>Plugin conflicts, PHP errors, broken pages, forms and update issues.</p><a class="text-link" href="/wordpress-technical-support">View support ↗</a></article><article class="card blog-card"><h3><a href="/website-performance">Website performance</a></h3><p>Speed and reliability, mobile performance, caching and Core Web Vitals.</p><a class="text-link" href="/website-performance">View performance support ↗</a></article><article class="card blog-card"><h3><a href="/technical-seo">On-page &amp; technical SEO</a></h3><p>Indexing, crawlability, page structure, and search visibility.</p><a class="text-link" href="/technical-seo">View SEO support ↗</a></article></div><p><a class="text-link" href="/services">Explore all digital operations services ↗</a></p></section>
     <section class="section compact" aria-labelledby="published-guides">
-      <div class="section-heading"><div><p class="eyebrow">SPECIALIST RESEARCH LIBRARY</p><h2 id="published-guides">Research and outbound field guides.</h2></div><p>{posts.length} published articles are available.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">SPECIALIST RESEARCH LIBRARY</p><h2 id="published-guides">Research and outbound field guides.</h2></div><p>{researchPosts.length} specialist articles are available.</p></div>
       <div class="grid three blog-grid">
-        {posts.map(post => <article class="card blog-card">
+        {researchPosts.map(post => <article class="card blog-card">
           <p class="eyebrow">{post.tags.slice(0, 2).join(' · ') || 'Prospect research'}</p>
           <h3><a href={`/blog/${post.slug}`}>{post.title}</a></h3>
           <p>{post.excerpt}</p>
-          <p class="blog-meta">{post.publishedAt && <time datetime={post.publishedAt}>{post.publishedAt}</time>}{post.readTime && <span>{post.readTime} min read</span>}</p>
+          <p class="blog-meta">{post.publishedAt && <time datetime={post.publishedAt}>{post.publishedAt.slice(0,10)}</time>}{post.readTime && <span>{post.readTime} min read</span>}</p>
           <a class="text-link" href={`/blog/${post.slug}`}>Read article <span aria-hidden="true">↗</span></a>
         </article>)}
       </div>

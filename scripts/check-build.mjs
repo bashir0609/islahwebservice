@@ -90,8 +90,9 @@ const rssPaths = [...rss.matchAll(/<guid isPermaLink="true">https:\/\/www\.islah
 const {manifest} = await exportContent();
 const publishedBlogs = manifest.records.filter(record => record.type === 'blogPost' && record.sourceStatus === 'published');
 const draftBlogs = manifest.records.filter(record => record.type === 'blogPost' && record.sourceStatus === 'draft');
-assert.equal(publishedBlogs.length, 21, 'confirmed published blog count changed; reconcile before build');
+assert.equal(publishedBlogs.length, 26, 'confirmed published blog count changed; reconcile before build');
 for (const slug of ['account-based-research-guide','how-to-define-prospect-research-criteria','professional-services-lead-generation-guide']) assert.ok(publishedBlogs.some(record=>record.slug===slug), `Restored article missing: ${slug}`);
+for (const slug of ["fix-wordpress-critical-error","diagnose-wordpress-plugin-theme-conflicts","wordpress-website-broken-after-update","woocommerce-checkout-not-working","wordpress-contact-form-not-sending-emails"]) assert.ok(publishedBlogs.some(record=>record.slug===slug), `WordPress article missing: ${slug}`);
 assert.equal(rssPaths.length, publishedBlogs.length, 'RSS item count');
 for (const record of publishedBlogs) {
   const path = `/blog/${record.slug}`;
@@ -103,7 +104,8 @@ for (const record of draftBlogs) {
   const path = `/blog/${record.slug}`;
   assert.ok(!pages.has(path) && !sitemapPaths.includes(path) && !rssPaths.includes(path), `draft leaked: ${path}`);
 }
-const portfolioRoutes = [...pages.keys()].filter(path => path.startsWith('/portfolio/'));
+assert.ok(pages.has('/portfolio/enflow'), 'Enflow technical case study missing');
+const portfolioRoutes = [...pages.keys()].filter(path => path.startsWith('/portfolio/') && path !== '/portfolio/enflow');
 assert.equal(portfolioRoutes.length, 15, 'live-verified portfolio route count changed');
 assert.ok(pages.has('/authors/bashir-ahmed'), 'published author route missing');
 const sourcePortfolio = manifest.records.filter(record => record.type === 'caseStudy');

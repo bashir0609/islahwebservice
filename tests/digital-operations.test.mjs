@@ -35,5 +35,17 @@ test('every standard and editorial page shares a visible WordPress-first header 
   for(const p of ['src/components/ServicePage.astro','src/components/OfferPage.astro','src/components/IndustryPage.astro','src/content/Detail.astro','src/pages/[slug].astro']){
     assert.ok(readFileSync(p,'utf8').includes('SpecialistContext'),p);
   }
-  const blog=readFileSync('src/pages/blog/index.astro','utf8');assert.ok(blog.includes('OUR PRIMARY FOCUS'));assert.ok(blog.includes('SPECIALIST RESEARCH LIBRARY'));assert.ok(blog.includes('posts.map'));
+  const blog=readFileSync('src/pages/blog/index.astro','utf8');assert.ok(blog.includes('OUR PRIMARY FOCUS'));assert.ok(blog.includes('SPECIALIST RESEARCH LIBRARY'));assert.ok(blog.includes('technicalPosts.map'));assert.ok(blog.includes('researchPosts.map'));
+});
+
+test('WordPress articles are distinguished from research articles in the index and article template',()=>{
+ const page=readFileSync('src/pages/blog/index.astro','utf8');
+ assert.ok(page.includes("post.tags.includes('WordPress')"));
+ const detail=readFileSync('src/content/Detail.astro','utf8');
+ assert.ok(detail.includes("WORDPRESS TROUBLESHOOTING GUIDES"));
+ assert.ok(detail.includes('{!technical && <SpecialistContext />}'));
+ for(const slug of ["fix-wordpress-critical-error","diagnose-wordpress-plugin-theme-conflicts","wordpress-website-broken-after-update","woocommerce-checkout-not-working","wordpress-contact-form-not-sending-emails"]){
+  const source=readFileSync('content/blog/'+slug+'.md','utf8');
+  assert.ok(source.includes('published: true'));assert.ok(source.includes('WordPress technical support')||source.includes('WooCommerce'));
+ }
 });

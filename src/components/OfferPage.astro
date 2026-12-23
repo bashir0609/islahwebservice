@@ -3,7 +3,8 @@ import SpecialistContext from './SpecialistContext.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import Button from './Button.astro';
 import FAQ from './FAQ.astro';
-import EnquiryForm from './EnquiryForm';
+import ServiceEnquiry from './ServiceEnquiry.astro';
+import type {FunnelSlug} from '../data/service-funnels';
 import type { OfferDetail } from '../data/offers';
 
 interface Props { offer: OfferDetail; }
@@ -170,14 +171,7 @@ const { offer } = Astro.props;
       <FAQ items={offer.faqs} />
     </section>
 
-    <section class="offer-section" id="enquiry" aria-labelledby="enquiry-form-title">
-      <div class="section-intro">
-        <p class="eyebrow">SUBMIT YOUR ENQUIRY</p>
-        <h2 id="enquiry-form-title">{offer.slug === 'one-time-setup' ? 'Request One-Time Setup' : 'Discuss Ongoing Management'}</h2>
-        <p>Tell us about your offer, target audience, and current outbound setup. We will review feasibility and respond within one business day.</p>
-      </div>
-      <EnquiryForm client:load kind={offer.slug === 'one-time-setup' ? 'setup' : 'management'} sourcePage={offer.slug === 'one-time-setup' ? '/services' : '/campaign-management'} />
-    </section>
+    <div id="enquiry"><ServiceEnquiry slug={offer.slug as FunnelSlug} title={offer.title} kind={offer.slug === 'one-time-setup' ? 'setup' : 'management'} sourcePage={offer.slug === 'one-time-setup' ? '/services' : '/campaign-management'} /></div>
 
     <section class="offer-final">
       <div>

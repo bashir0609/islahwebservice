@@ -9,6 +9,10 @@ export type EnquiryKind = 'research' | 'campaign' | 'contact' | 'consultation' |
 interface EnquiryFormProps {
   kind?: EnquiryKind;
   sourcePage?: string;
+  serviceLabel?: string;
+  servicePrompt?: string;
+  serviceCta?: string;
+  analyticsSourcePage?: string;
 }
 
 const VALID_SOURCE_PAGES = new Set([
@@ -31,7 +35,7 @@ function resolveSourcePage(provided?: string, fallbackKind?: EnquiryKind): strin
   }
 }
 
-export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFormProps) {
+export default function EnquiryForm({ kind = 'contact', sourcePage, serviceLabel, servicePrompt, serviceCta, analyticsSourcePage }: EnquiryFormProps) {
   const [state, setState] = useState<'idle' | 'pending' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
   const [selectedKind, setSelectedKind] = useState<EnquiryKind>(kind);
@@ -50,6 +54,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
     if (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && !token) { setState('error'); setMessage('Please complete the security check before submitting.'); return; }
     const body = new FormData(form);
     body.delete('cf-turnstile-response');
+    if (serviceLabel) body.set('message', 'Service: '+serviceLabel+'\n\n'+String(body.get('message') ?? ''));
     const payload = new URLSearchParams(Array.from(body.entries(), ([k, value]) => [k, String(value)])).toString();
     const identity = `${selectedKind}:${payload}`;
     busy.current = true;
@@ -87,7 +92,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
         const errorDetail = (result as { error?: string })?.error;
         throw new Error(errorDetail || 'Unexpected response');
       }
-      trackEnquirySubmission({kind:selectedKind, sourcePage:effectiveSource, requestKey:request.current.key, mode:success.mode});
+      trackEnquirySubmission({kind:selectedKind, sourcePage:analyticsSourcePage ?? effectiveSource, requestKey:request.current.key, mode:success.mode});
       setState('success');
       setMessage(success.message);
       form.reset();
@@ -104,6 +109,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
 
   const getButtonText = () => {
     if (state === 'pending') return 'Sending enquiry…';
+    if (serviceCta) return serviceCta;
     if (selectedKind === 'setup') return 'Request One-Time Setup';
     if (selectedKind === 'management') return 'Request Ongoing Management';
     if (selectedKind === 'research') return 'Request Prospect Sample';
@@ -118,6 +124,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
       </p>
 
       <input type="hidden" name="source_page" value={effectiveSource} />
+      {serviceLabel && <p><strong>Selected service:</strong> {serviceLabel}</p>}
 
       {kind === 'contact' ? (
         <label>
@@ -158,9 +165,9 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
           rows={6}
           required
           minLength={10}
-          maxLength={5000}
+          maxLength={serviceLabel ? 5000 - ('Service: '+serviceLabel+'\n\n').length : 5000}
           aria-describedby="form-notice"
-          placeholder={
+          placeholder={servicePrompt ?? (
             selectedKind === 'setup'
               ? 'Tell us about your offer, target market, current email domain setup, and team timeline…'
               : selectedKind === 'management'
@@ -170,7 +177,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
               : selectedKind === 'consultation'
               ? 'Which page is affected? What happens, and what should happen instead? Mention recent updates, error messages, or your project goals. No passwords or sensitive data…'
               : 'Share your website URL, technical problem, expected behavior, marketing goal or project requirements. Do not include passwords or sensitive data…'
-          }
+          )}
           disabled={state === 'pending'}
         />
       </label>

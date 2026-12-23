@@ -76,3 +76,16 @@ test('GA opt-out flags cover published and loaded measurement IDs without changi
   for(const id of ['G-8LYMMW6FCY','G-8EVE8S3N0G','G-EXAMPLE123'])assert.equal(target['ga-disable-'+id],true);
   assert.equal(target['ga-disable-G-UNRELATED'],undefined);assert.equal(target.enquiryDraft,'preserved');setGoogleAnalyticsCollection(target,true);assert.equal(target['ga-disable-G-8LYMMW6FCY'],false);
 });
+
+test('dedicated service funnels report exact page paths only after accepted consented submissions', async()=>{
+ const {serviceFunnels}=await import('../src/data/service-funnels');
+ for(const slug of Object.keys(serviceFunnels)){
+  const h=harness();const next={...evidence,kind:'consultation' as const,sourcePage:'/'+slug};
+  assert.equal(h.controller.trackSubmission(next),false);
+  h.controller.choose('granted');
+  assert.equal(h.controller.trackSubmission({...next,mode:'mock'}),false);
+  assert.equal(h.controller.trackSubmission(next),true);
+  assert.equal(h.events[0].source_page,'/'+slug);
+  assert.equal(h.controller.trackSubmission(next),false);
+ }
+});

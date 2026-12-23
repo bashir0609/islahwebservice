@@ -1,0 +1,23 @@
+---
+import EnquiryForm, { type EnquiryKind } from './EnquiryForm';
+import {serviceFunnels, type FunnelSlug} from '../data/service-funnels';
+interface Props { slug: FunnelSlug; title: string; kind?: EnquiryKind; sourcePage?: string; }
+const {slug,title,kind='consultation',sourcePage='/services'}=Astro.props;
+const funnel=serviceFunnels[slug];
+---
+<section id="service-enquiry" class="service-enquiry" aria-labelledby="service-enquiry-title">
+  <div class="service-enquiry-intro">
+    <p class="eyebrow">START YOUR PROJECT</p>
+    <h2 id="service-enquiry-title">{funnel.cta}.</h2>
+    <p>Tell us what you need for <strong>{title}</strong>. We review your brief and agree a scope and quote before any work begins.</p>
+    <ul><li>Relevant details only; no passwords or sensitive data.</li><li>Clear deliverables, costs and next steps.</li><li>No obligation to proceed.</li></ul>
+    <p>Prefer email? <a href={`mailto:hello@islahwebservice.com?subject=${encodeURIComponent(title+' enquiry')}`}>Email us about this service.</a></p>
+  </div>
+  <EnquiryForm client:load kind={kind} sourcePage={sourcePage} serviceLabel={title} servicePrompt={funnel.prompt} serviceCta={funnel.cta} analyticsSourcePage={'/'+slug} />
+</section>
+<style>
+.service-enquiry{scroll-margin-top:100px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start;padding:clamp(20px,4vw,48px);border:1px solid #d8d9d4;border-radius:16px;background:#f8f8f6;margin-block:40px 64px}
+.service-enquiry-intro h2{font-size:clamp(28px,3.8vw,44px);line-height:1.12;letter-spacing:-.04em;overflow-wrap:anywhere}.service-enquiry-intro p,.service-enquiry-intro li{font-size:15px;line-height:1.65}.service-enquiry-intro ul{padding-left:20px}.service-enquiry-intro a{color:#a72b09;text-decoration:underline}
+.service-enquiry :global(.enquiry-form){min-width:0;background:white;}
+@media(max-width:820px){.service-enquiry{grid-template-columns:1fr}}
+</style>

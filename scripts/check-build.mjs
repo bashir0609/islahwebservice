@@ -108,9 +108,19 @@ assert.ok(pages.has('/portfolio/enflow'), 'Enflow technical case study missing')
 const technicalPortfolio = ['/portfolio/enflow', '/portfolio/auto-mot-centre', '/portfolio/e12-autos'];
 for (const path of technicalPortfolio) assert.ok(pages.has(path) && sitemapPaths.includes(path), 'Missing technical portfolio route '+path);
 const repairPage = pages.get('/wordpress-technical-support');
-assert.ok(repairPage.some(n => n.name === 'a' && n.attribs.href === '/free-consultation#enquiry-form'), 'Missing direct repair quote link');
+assert.ok(repairPage.some(n => n.name === 'a' && n.attribs.href === '#service-enquiry'), 'Missing direct repair quote link');
 for (const path of technicalPortfolio.slice(1)) assert.ok(repairPage.some(n => n.name === 'a' && n.attribs.href === path), 'Missing repair case study link '+path);
 assert.ok(pages.get('/free-consultation').some(n => n.attribs?.id === 'enquiry-form'), 'Missing quote form anchor');
+const funnelPaths = ['/wordpress-technical-support','/wordpress-design-development','/wordpress-plugin-development','/woocommerce-support','/website-performance','/technical-seo','/analytics-conversion-tracking','/google-ads-management','/digital-operations-support','/b2b-prospect-research','/contact-enrichment','/email-infrastructure','/cold-email-marketing','/campaign-management','/appointment-setting','/one-time-setup','/ongoing-management'];
+for (const path of funnelPaths) {
+ const nodes = pages.get(path);
+ assert.ok(nodes, 'Service route missing '+path);
+ assert.equal(nodes.filter(n=>n.attribs?.id==='service-enquiry').length,1,'Unique enquiry anchor '+path);
+ assert.ok(nodes.some(n=>n.name==='a' && ['#service-enquiry','#enquiry'].includes(n.attribs.href)), 'Missing funnel CTA '+path);
+ assert.ok(nodes.some(n=>n.name==='form' && /^\/api\/(consultation|research|setup|management)$/.test(n.attribs.action)), 'Missing service form '+path);
+ assert.ok(nodes.some(n=>n.name==='input' && n.attribs.name==='source_page'), 'Missing provenance '+path);
+}
+
 const portfolioRoutes = [...pages.keys()].filter(path => path.startsWith('/portfolio/') && !technicalPortfolio.includes(path));
 assert.equal(portfolioRoutes.length, 15, 'live-verified portfolio route count changed');
 assert.ok(pages.has('/authors/bashir-ahmed'), 'published author route missing');

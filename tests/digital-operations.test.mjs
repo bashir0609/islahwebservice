@@ -54,7 +54,8 @@ test('repair journey uses existing consultation endpoint and links real case stu
  const repairPage=readFileSync('src/components/OperationsPage.astro','utf8');
  const form=readFileSync('src/components/EnquiryForm.tsx','utf8');
  const route=readFileSync('src/pages/[slug].astro','utf8');
- assert.ok(repairPage.includes('/free-consultation#enquiry-form'));
+ assert.ok(repairPage.includes('#service-enquiry'));
+ assert.ok(repairPage.includes('<ServiceEnquiry'));
  assert.ok(route.includes("'enquiry-form'"));
  assert.ok(form.includes('Request Quote / Consultation'));
  for (const [path,site] of [['/portfolio/auto-mot-centre','https://www.automotcentre.com/'],['/portfolio/e12-autos','https://www.e12autos.com/']]) {
@@ -63,4 +64,20 @@ test('repair journey uses existing consultation endpoint and links real case stu
    assert.ok(operationsProjects.some(project=>project.href===site && project.detailsHref===path));
    assert.ok(readFileSync('src/pages'+path+'.astro','utf8').includes(site));
  }
+});
+
+test('all 17 existing service and offer paths use dedicated enquiry funnels',async()=>{
+ const {serviceFunnels}=await import('../src/data/service-funnels.ts');
+ const slugs=Object.keys(serviceFunnels);
+ assert.equal(slugs.length,17);
+ assert.ok(slugs.every(slug=>STATIC_PUBLIC_PATHS.includes('/'+slug)));
+ assert.equal(new Set(Object.values(serviceFunnels).map(x=>x.cta)).size,17);
+ for(const path of ['OperationsPage','ServicePage','OfferPage']) assert.ok(readFileSync('src/components/'+path+'.astro','utf8').includes('<ServiceEnquiry'));
+ const form=readFileSync('src/components/EnquiryForm.tsx','utf8');
+ assert.ok(form.includes("body.set('message', 'Service: '"));
+ assert.ok(form.includes('analyticsSourcePage ?? effectiveSource'));
+ assert.ok(form.includes('maxLength={serviceLabel ?'));
+ const funnel=readFileSync('src/components/ServiceEnquiry.astro','utf8');
+ assert.ok(funnel.includes('id="service-enquiry"'));
+ assert.ok(funnel.includes('serviceLabel={title}'));
 });

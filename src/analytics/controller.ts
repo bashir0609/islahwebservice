@@ -14,6 +14,9 @@ export const FORM_PATHS = new Set([
   '/', '/contact', '/request-sample', '/free-consultation',
   '/b2b-prospect-research', '/contact-enrichment', '/services', '/cold-email-marketing',
   '/email-infrastructure', '/campaign-management', '/appointment-setting',
+  '/wordpress-technical-support', '/wordpress-design-development', '/wordpress-plugin-development',
+  '/woocommerce-support', '/website-performance', '/technical-seo', '/analytics-conversion-tracking',
+  '/google-ads-management', '/digital-operations-support', '/one-time-setup', '/ongoing-management',
 ]);
 export type ConsentChoice = 'granted' | 'denied';
 export type SubmissionEvidence = {

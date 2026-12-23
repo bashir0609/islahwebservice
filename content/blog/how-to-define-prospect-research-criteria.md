@@ -1,78 +1,77 @@
 ---
-title: How to Define Prospect Research Criteria (Before You Build a List)
+title: "How to Define Prospect Research Criteria Before You Build a List"
 slug: how-to-define-prospect-research-criteria
-excerpt: The research brief is what separates a useful prospect list from a useless one. Here's how to define company, signal, and decision-maker criteria before the research starts.
-tags: Prospect Research, B2B Lead Generation
+excerpt: "Define company filters, observable business signals, contact roles, required fields and acceptance rules in a practical B2B research brief."
+tags: "Prospect Research, B2B Lead Generation"
 author: Islah Web Service
-readTime: 9
-published: false
+readTime: 6
+published: true
 date: 2026-08-11T09:00:00.000Z
+publishedAt: 2026-12-23T09:18:00.000Z
+updatedAt: 2026-12-23T09:18:00.000Z
 ---
 
-## How to Define Prospect Research Criteria (Before You Build a List)
+A prospect list is only as useful as the brief behind it. A request such as “find marketing decision makers” leaves the researcher to guess which companies are eligible, which roles count, and whether a missing email makes a record unusable. A good research brief replaces those guesses with decisions that can be checked against evidence.
 
-Most prospect lists are bad before a single record is gathered — because the brief was bad. "Build me a list of decision makers in our industry" produces exactly what it deserves: a generic list that matches the *category* but not the *customer*. The difference between a useful list and a useless one is decided in the research brief, not the research.
+Use the following steps before commissioning a list. The goal is a dataset your team can evaluate and use, not a large collection of loosely related contacts.
 
-This guide covers how to define prospect research criteria: company filters, signal filters, decision-maker roles, and required fields — the four parts of a brief a researcher can actually execute.
+## 1. Define the account you want to reach
 
-## Part 1: Company Criteria
+Start with the company, not the individual. Identify the unit of research: a legal entity, trading brand, local branch or parent group. This prevents duplicates and ensures that the contact belongs to the organisation you actually intend to approach.
 
-Company criteria define *which organizations* are in scope. Each one should be a checkable filter:
+Choose criteria that a researcher can verify:
 
-- **Industry** — precise verticals and sub-verticals, not broad categories
-- **Geography** — country, region, city, or radius
-- **Size** — employee count or revenue bands
-- **Structure** — ownership, subsidiaries, or business model where relevant
-- **Stage** — funding stage, age, or maturity where relevant
+- Industry and precise sub-industry, with explicit exclusions.
+- Geography and serviceable territory: headquarters, operating location or individual branch.
+- Employee or revenue range, including how estimates and missing values should be handled.
+- Business model, ownership, technology or growth stage where relevant.
 
-Write each criterion so a researcher can check it against a source. "Companies we'd like to work with" is not a criterion; "manufacturers with 50–500 employees in the UK" is.
+Write rules that can be marked pass, fail or unknown. If an organisation meets all requirements except an unconfirmed size range, it stays in a review queue rather than being reported as an eligible record.
 
-## Part 2: Signal Criteria
+## 2. Separate essential filters from priority signals
 
-Signal criteria are the indicators that separate a priority account from a merely eligible one. Useful signals are public and verifiable:
+Essential filters decide whether an account belongs in your list. Priority signals help your team decide which eligible accounts to review first.
 
-- **Funding** — stage and date windows
-- **Hiring** — open roles, hiring velocity, specific departments
-- **Growth** — headcount change, expansion, new locations
-- **Technology** — the tools or platforms a company runs
-- **Events** — leadership changes, acquisitions, product launches
+A funding announcement, hiring notice, new office or visible software platform may be a useful dated observation. It does not establish a buying decision, approved budget or permission to contact someone.
 
-Signals are filters, not judgments. A company that matches your funding window and hiring criteria is a *criteria-matched account* — it shows the indicators you requested. It is not a company proven to be evaluating vendors or ready to buy.
+For each signal, agree the source type, date window and evidence standard. If a company is said to be hiring in operations, record the actual relevant vacancy and when it was observed rather than simply marking the company as “growing”. Our guide to [researching companies by technology stack](/blog/how-to-research-companies-by-technology-stack) provides a similar approach to technology evidence.
 
-## Part 3: Decision-Maker Roles
+## 3. Describe roles rather than individual job-title guesses
 
-Decision-maker criteria define *which people* to find at each matched company. The translation is the same as the company side: roles, not vibes.
+Define the business function, seniority and relationship to your service. For a website support project, someone responsible for digital operations or ecommerce may be a more relevant contact than the CEO of every business.
 
-- **Function** — sales, marketing, HR, finance, IT, operations
-- **Seniority** — C-level, VP, director, manager, head of
-- **Relationship to your offer** — the functions your product or service touches
+Agree primary roles and acceptable alternatives. A researcher can verify a published role and employment context; they cannot reliably establish private decision-making authority or willingness to buy. See [how to find decision makers](/blog/how-to-find-decision-makers-in-b2b-companies) for role and evidence checks.
 
-The research identifies who currently holds those roles and verifies the title is current. What research cannot confirm is budget authority or sole-decision status — the brief should not promise it.
+## 4. Define required fields and exception rules
 
-## Part 4: Required Fields
+A useful handoff separates the company record, person record and research evidence.
 
-Finally, define the fields every record must include. Standard prospect fields:
+- Company: legal or trading name, official domain, industry, location and applicable size band.
+- Contact: current name, title, company association and public professional profile where available.
+- Email: business address where available, verification result and check date; never label a catch-all or unknown result as verified deliverability.
+- Evidence: source URL, observation date, criteria match and exceptions.
+- CRM: existing IDs, duplicate matching instructions, exclusions and suppression flags.
 
-- Company: name, website, industry, size, location
-- Contact: full name, current title, business email, LinkedIn URL
-- Verification: verification date, and any checks applied
-- Custom fields: anything your workflow depends on
+Agree which fields are mandatory, optional or permitted to remain unknown. A blank field with a reason is preferable to an invented address or title.
 
-Required fields drive both enrichment and quality control. If a field is required, the researcher reports it as filled, missing, or unverifiable — never guesses.
+## 5. Review a sample before increasing volume
 
-## The Brief as a Conversation
+Ask for a small sample covering ordinary matches and at least one borderline example. Check the account identity, evidence, requested role, field mapping and exception decisions. Map confirmed fields to the actual CRM columns before authorising a larger batch.
 
-The best research briefs are written in conversation with the researcher, not thrown over the wall. A good researcher pushes back on:
+A sample is an acceptance tool, not a prediction of replies or revenue. Once the rules are agreed, use the [targeted prospect list workflow](/blog/how-to-build-b2b-prospect-lists) to maintain consistency.
 
-- Criteria that are too broad to be useful
-- Signals that aren't publicly verifiable
-- Roles that don't map to real titles
-- Fields that can't be reliably filled
+## Copyable brief: an illustrative website support campaign
 
-The output is a brief both sides can execute: criteria that can be checked, signals that can be found, roles that can be mapped, and fields that can be delivered.
+Here is an example of a brief for a company offering WordPress technical support to small businesses. These are illustrative criteria, not actual qualified leads.
 
-## Turning the Brief Into a Deliverable
+- Account unit: one independent operating business and its official website.
+- Market: a fixed, agreed geography and non-competing business types.
+- Required observation: a public website, with WordPress evidence where it can be confirmed from permitted sources.
+- Roles: website or digital operations owner; business owner where no specialist role is publicly identified.
+- Exclusions: competitors, previous customers already assigned to another workflow, duplicates and suppressed organisations.
+- Evidence: official website, observation date, public role source and any uncertain fields.
+- Acceptance: each record has a clear pass/fail/unknown decision; no outreach is sent without a separate eligibility and campaign review.
 
-With a defined brief, the research runs its course: company research, signal screening, decision-maker discovery, enrichment, verification, and CRM-ready delivery. The brief determines the quality of every step.
+This structure is useful for any specialist service, whether the customer's next step is sales research or diagnosing a digital problem.
 
-At Islah Web Service, defining research criteria is step one of every project — we work from your target criteria, apply your requested signals, and deliver verified CRM-ready prospect data. We build the data; your team controls the outreach. Discuss your target criteria or [request a free prospect research sample](/request-sample), and read about the full [B2B prospect research services](/b2b-prospect-research) to see how a project runs.
+Our primary work is [WordPress technical support](/wordpress-technical-support) and [digital operations support](/digital-operations-support). If you need a criteria-led research handoff as a separate service, explore [B2B prospect research](/b2b-prospect-research) or [request a sample](/request-sample).

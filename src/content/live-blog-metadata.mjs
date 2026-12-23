@@ -73,4 +73,7 @@ export default {
     title: 'What Is B2B Lead Generation? (2026) | Islah Web Service',
     description: 'An introduction to B2B lead generation in 2026: key definitions, channel choices, research versus outreach, and the decisions needed before starting.',
   },
+  'how-to-define-prospect-research-criteria': { title: "How to Define Prospect Research Criteria | Islah Web Service", description: "Build a precise B2B prospect brief with company filters, observable signals, role requirements, must-have data fields and a sample acceptance checklist.", socialImage: '/digital-operations-og.png' },
+  'account-based-research-guide': { title: "Account-Based Research & ABM Data Guide | Islah Web Service", description: "Research named accounts for ABM: map entities and stakeholder roles, verify contact evidence, preserve CRM ownership and record refresh dates.", socialImage: '/digital-operations-og.png' },
+  'professional-services-lead-generation-guide': { title: "Professional Services Lead Generation | Islah Web Service", description: "Research professional services prospects by niche, engagement fit, territory and relevant roles. Use verifiable criteria instead of assumed buying intent.", socialImage: '/digital-operations-og.png' },
 };

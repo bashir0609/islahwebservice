@@ -1,70 +1,87 @@
 ---
-title: Account-Based Research: Building the Data Layer for ABM
+title: "Account-Based Research: Building the Data Layer for ABM"
 slug: account-based-research-guide
-excerpt: How to research named accounts for account-based marketing and sales — org mapping, buying-committee identification, enrichment, and verified data for every target.
-tags: B2B Lead Generation, Prospect Research, Tools & Workflows
+excerpt: "Build a reviewable named-account dataset, map relevant stakeholder functions, verify contact records and keep account-based marketing data current."
+tags: "B2B Lead Generation, Prospect Research, Tools & Workflows"
 author: Islah Web Service
-readTime: 9
-published: false
+readTime: 6
+published: true
 date: 2026-08-09T09:00:00.000Z
+publishedAt: 2026-12-23T09:18:00.000Z
+updatedAt: 2026-12-23T09:18:00.000Z
 ---
 
-## Account-Based Research: Building the Data Layer for ABM
+Account-based marketing (ABM) starts with a defined set of organisations, not an unlimited queue of individual contacts. The research layer gives marketing, sales and delivery teams a shared understanding of who each account is, what has been observed about it and which stakeholder functions may be relevant.
 
-Account-based marketing and sales are built on a promise that most teams never test: that you know your target accounts well enough to personalize against them. In practice, "knowing an account" usually means a CRM row with a logo and a stale contact list. The gap between ABM strategy and ABM execution is research.
+A well-maintained account record helps a team prepare a relevant conversation. It does not turn a researched company into a qualified opportunity.
 
-This guide covers the data layer of ABM: how to research a named-account list, map the buying committee, enrich and verify records, and keep the data trustworthy as programs scale.
+## 1. Establish the account identity
 
-## Research the Account Before the Contacts
+Begin with the named target list supplied by the client. Before finding contacts, confirm what each name represents: legal company, parent organisation, trading brand, subsidiary or location.
 
-Account research is the step most teams skip. Before identifying people, a researcher builds a picture of each account:
+The official website is a useful identity anchor. Capture the domain, company name, operating region and the existing CRM account identifier. Where several brands share ownership, preserve the relationship rather than collapsing every distinct business into one contact record.
 
-- **Company profile** — what the company does, its size, geography, and ownership structure
-- **Segmentation** — which tier, industry, and ICP band the account belongs to
-- **Recent events** — funding, leadership changes, expansion, hiring, product launches
-- **Signals** — the growth or technology indicators your team cares about
-- **Structure** — subsidiaries, brands, and locations, so contacts map to the right entity
+Assign a research status to each account: confirmed, ambiguous, excluded or awaiting clarification. Keep the original client-supplied identifier so later enrichment does not destroy record history.
 
-An account researched this way makes every downstream step cheaper: you know which entity to map, which signals to reference, and which roles are worth finding.
+## 2. Add evidence relevant to the account plan
 
-## Mapping the Buying Committee
+An account record should include the information that makes the next business decision easier, not every fact that can be collected.
 
-ABM personalization needs more than one contact per account. The research should identify the roles that typically engage across the buying process:
+For example, a technical service provider might need to know which public website a company operates, whether the platform can be identified from legitimate public evidence, and which region or business unit is responsible. A more general B2B research project might add industry, company size, hiring or dated funding information.
 
-- **Economic buyer** — the role accountable for the budget (often a C-level or VP)
-- **Champion** — the person who wants the change and will advocate for it
-- **User and technical evaluator** — the people who will use the product or vet it
-- **Gatekeeper / procurement** — the roles that control access or process
+Separate observed facts from interpretations. A new website or a vacancy is evidence of a change; it does not establish a broken system, a budget or a need for your product. Document the source and date for each observation.
 
-A researcher maps the *current role holders* for each of these functions at the account. Mapping roles — not guessing personalities — is what keeps the research honest and repeatable across hundreds of accounts.
+The [prospect research criteria guide](/blog/how-to-define-prospect-research-criteria) explains how to define the account filters and evidence standards before collection begins.
 
-## Enrichment for ABM
+## 3. Map relevant stakeholder functions
 
-For each mapped contact, the ABM data layer needs:
+The appropriate stakeholders depend on the work. A single named contact is rarely a complete picture, but more names are not automatically better.
 
-- Business email and LinkedIn URL
-- Current title and the date it was verified
-- Company, location, and firmographic data
-- Engagement-ready fields: role function, seniority, and buying-committee position
-- Custom fields your programs depend on
+- Operational owner: the function responsible for day-to-day delivery.
+- Technical evaluator: the person or team that assesses implementation and integration.
+- Commercial owner: the role likely to review the commercial scope.
+- Procurement or oversight: a function that may shape how a supplier is approved.
 
-Enrichment fills the fields; verification protects the investment. Emails are checked for deliverability, roles are confirmed current, and records are deduplicated and standardized before delivery.
+A researcher can describe publicly supported responsibilities and current titles, but budget control, active interest and buying-committee membership need direct confirmation. Agree a maximum number of relevant functions per account, and mark unavailable roles honestly.
 
-## The Limits of Account Research
+For evidence collection and current-employment checks, use the [decision-maker research guide](/blog/how-to-find-decision-makers-in-b2b-companies).
 
-Account research describes the account and the people in it. It does not:
+## 4. Design a reviewable CRM handoff
 
-- Confirm the account is evaluating a solution like yours
-- Confirm any individual has budget authority
-- Predict who will respond to outreach
-- Guarantee the buying committee is complete
+Store account and contact data separately where possible. Link them with a stable account ID so several people can belong to one organisation without producing repeated company rows.
 
-What it does is give your team a verified map of every named account — who is there, what their role is, and what signals the account shows. That is the data layer ABM needs; the outreach and personalization remain the team's work.
+Suggested account fields include:
 
-## Keeping the Data Trustworthy at Scale
+- Account ID, official domain, company and parent identity.
+- Eligibility and priority status, with reason.
+- Observed context, evidence source and observation date.
+- Account owner and last review date.
 
-ABM data decays quickly — roles change, companies restructure, and accounts merge. A trustworthy ABM data layer records a verification date on every field, supports re-verification cycles, and flags when a record has gone stale. Buying a list once and using it for a year is not ABM research; it's a data liability.
+Suggested contact fields include:
 
-## The Research and Data Stage
+- Contact ID and linked account ID.
+- Current name and role, functional category and source date.
+- Business email where available and its independent verification status.
+- Suppression, do-not-contact or eligibility flags supplied by the client.
 
-At Islah Web Service, account-based research is the research and data stage of ABM: we research named accounts, map the buying committee, enrich and verify contacts, and deliver CRM-ready records with verification dates. We build the data; your team runs the programs. If you'd like to see the quality of the deliverable, [request a free prospect research sample](/request-sample), or start with the full [B2B prospect research services](/b2b-prospect-research) overview.
+Review email check results separately from identity checks. An address that appears deliverable is not proof that the person holds a role or consents to outreach. See [contact enrichment](/blog/contact-enrichment-guide) and [email verification](/blog/email-verification-guide) for practical exception handling.
+
+## 5. Keep the data current without erasing history
+
+When a contact changes employers or a business moves domains, preserve the original CRM record and record the proposed update, evidence and review date. Do not silently overwrite a customer relationship, suppression status or historical opportunity.
+
+Agree a refresh cadence based on how the data is used. Before an account is selected for a campaign, recheck the specific fields that affect eligibility, role relevance and delivery. Do not assume every older field needs replacing.
+
+## Account acceptance example
+
+Imagine a named account has a confirmed official domain, a relevant published service and a public operations role, but no reliable business email for that individual.
+
+The account can be accepted for research completeness if those fields meet the brief. The contact address remains unknown, and the account is not automatically marked ready for outreach.
+
+This simple distinction prevents a research acceptance decision from becoming an unauthorised campaign decision.
+
+## Before handing over the account list
+
+Check that the organisation is the correct entity, relevant functions are based on evidence, ownership fields and suppression rules are preserved, missing fields are clearly labelled and the client has accepted the sample structure.
+
+At Islah Web Service, our primary focus is [WordPress technical support](/wordpress-technical-support) and complete digital operations. For separately scoped data and account research, we offer [B2B prospect research](/b2b-prospect-research). [Request a prospect sample](/request-sample) if you want to assess the data handoff before proceeding.

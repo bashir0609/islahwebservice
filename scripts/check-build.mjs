@@ -90,7 +90,8 @@ const rssPaths = [...rss.matchAll(/<guid isPermaLink="true">https:\/\/www\.islah
 const {manifest} = await exportContent();
 const publishedBlogs = manifest.records.filter(record => record.type === 'blogPost' && record.sourceStatus === 'published');
 const draftBlogs = manifest.records.filter(record => record.type === 'blogPost' && record.sourceStatus === 'draft');
-assert.equal(publishedBlogs.length, 18, 'confirmed published blog count changed; reconcile before build');
+assert.equal(publishedBlogs.length, 21, 'confirmed published blog count changed; reconcile before build');
+for (const slug of ['account-based-research-guide','how-to-define-prospect-research-criteria','professional-services-lead-generation-guide']) assert.ok(publishedBlogs.some(record=>record.slug===slug), `Restored article missing: ${slug}`);
 assert.equal(rssPaths.length, publishedBlogs.length, 'RSS item count');
 for (const record of publishedBlogs) {
   const path = `/blog/${record.slug}`;

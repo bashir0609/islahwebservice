@@ -32,7 +32,7 @@ const blogs = documents
         description: live?.description ?? document.excerpt,
         canonicalUrl: `https://www.islahwebservice.com/blog/${document.slug.current}`,
         noIndex: false,
-        socialImage: document.image,
+        socialImage: live?.socialImage ? {source: live.socialImage} : document.image,
       },
     };
   })

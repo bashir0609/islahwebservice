@@ -60,10 +60,10 @@ for (const [path, nodes] of pages) {
   for (const image of tag('img')) assert.ok(Object.hasOwn(image.attribs, 'alt'), `${path}: missing alt`);
 }
 const home = pages.get('/');
-assert.equal(text(home.find(n => n.name === 'h1')).replace(/\s+/g, ' ').trim(), 'WordPress support. Digital operations, connected.');
+assert.equal(text(home.find(n => n.name === 'h1')).replace(/\s+/g, ' ').trim(), 'Fix your WordPress website. Build what’s missing.');
 const hero = elements(home.find(n => n.attribs?.['aria-labelledby'] === 'ops-title'));
 for (const [label, href] of [
-  ['Discuss your problem', '/free-consultation'],
+  ['Request a repair quote', '/wordpress-technical-support#service-enquiry'],
   ['Explore services', '/services'],
 ]) {
   assert.ok(hero.some(n => n.name === 'a' && n.attribs.href === href && text(n).startsWith(label)), `Missing homepage CTA: ${label}`);
@@ -72,7 +72,11 @@ const selectedWork = home.find(n => n.attribs?.class?.includes('ops-project-grid
 assert.ok(selectedWork, 'Homepage must feature selected public projects');
 assert.ok(home.some(n => n.name === 'a' && n.attribs.href === '/b2b-prospect-research'), 'Secondary research service must remain accessible');
 assert.ok(home.some(n => n.name === 'a' && n.attribs.href === '/cold-email-marketing'), 'Secondary cold email service must remain accessible');
-for (const service of operations) assert.ok(pages.has('/' + service.id), 'Missing operations route ' + service.id);
+for (const service of operations) {
+  const nodes = pages.get('/' + service.id);
+  assert.ok(nodes, 'Missing operations route ' + service.id);
+  assert.equal(text(nodes.find(n => n.name === 'h1')).replace(/\s+/g, ' ').trim(), service.headline, 'Incorrect service-specific headline: ' + service.id);
+}
 for (const path of ['/contact', '/request-sample', '/free-consultation']) {
   const nodes = pages.get(path);
   assert.ok(nodes.some(node => node.name === "form"), `${path}: functional form must render in builds`);

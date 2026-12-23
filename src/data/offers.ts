@@ -32,9 +32,9 @@ export const offers: Record<string, OfferDetail> = {
     slug: 'one-time-setup',
     eyebrow: 'ONE-TIME ENGAGEMENT',
     title: 'One-Time Outbound Setup',
-    headline: 'Your B2B Outbound Email System, Built and Ready for Your Team',
+    headline: 'A client-owned B2B outbound system your team can manage',
     description:
-      'We research your market, define your ideal customers, configure your outbound email infrastructure, prepare targeted prospect data and messaging, test the system, and hand it over to your team.',
+      'Need to start outbound without building everything from scratch? We research your audience, configure client-owned sending infrastructure, prepare data and messaging, check readiness and hand over the agreed system.',
     bestFor: [
       'Businesses with an internal sales or marketing team that will manage campaigns independently.',
       'Founders who want to run outreach themselves but need a structured starting point.',
@@ -148,9 +148,9 @@ export const offers: Record<string, OfferDetail> = {
     slug: 'ongoing-management',
     eyebrow: 'RECURRING ENGAGEMENT',
     title: 'Ongoing Outbound Management',
-    headline: 'Managed B2B Email Outreach, From Prospect Research to Qualified Conversations',
+    headline: 'Managed B2B outreach with a clear view of each campaign',
     description:
-      'We continuously identify suitable prospects, maintain the agreed outreach infrastructure, prepare and manage approved email campaigns, monitor replies, improve targeting and provide performance reporting.',
+      'Keep your sales team focused on conversations, not list maintenance and campaign administration. We research suitable prospects, manage approved outreach and infrastructure, classify replies and report the work against your agreed scope.',
     bestFor: [
       'B2B companies without a dedicated outbound sales or prospecting team.',
       'Sales teams wanting to outsource prospect research, campaign operations and reply monitoring.',

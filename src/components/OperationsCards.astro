@@ -1,4 +1,4 @@
 ---
 import { operations } from '../data/digital-operations';
 ---
-<div class="ops-card-grid">{operations.map(service => <article class="ops-card"><div class="ops-card-top"><span class="ops-card-mark">{service.mark}</span><span>{service.tag}</span></div><h3><a href={'/' + service.id}>{service.title}</a></h3><p>{service.problem}</p><a class="ops-text-link" href={'/' + service.id} aria-label={'Explore ' + service.title}>Explore service <span aria-hidden="true">↗</span></a></article>)}</div>
+<div class="ops-card-grid">{operations.map(service => <article class="ops-card"><div class="ops-card-top"><span class="ops-card-mark">{service.mark}</span><span>{service.tag}</span></div><h3><a href={'/' + service.id}>{service.title}</a></h3><p>{service.problem}</p><p><strong>{service.outcome}</strong></p><a class="ops-text-link" href={'/' + service.id} aria-label={'Explore ' + service.title}>Explore service <span aria-hidden="true">↗</span></a></article>)}</div>

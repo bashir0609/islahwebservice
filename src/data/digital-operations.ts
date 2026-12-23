@@ -6,7 +6,8 @@ export const operations = [
     "mark": "01",
     "tag": "Troubleshooting",
     "problem": "Errors, broken pages, update conflicts, or a site that no longer behaves as expected.",
-    "intro": "Diagnose the real cause of WordPress problems, then repair and verify the affected functionality without replacing working parts unnecessarily.",
+    "headline": "WordPress technical support for broken or unreliable websites",
+    "intro": "Broken forms, critical errors, update conflicts or pages that no longer work? We trace the problem, agree the repair and verify the affected functionality without replacing working parts unnecessarily.",
     "items": [
       "PHP and JavaScript errors, plugin and theme conflicts",
       "WordPress admin, forms, redirects and critical-site troubleshooting",
@@ -22,7 +23,8 @@ export const operations = [
     "mark": "02",
     "tag": "Design & build",
     "problem": "An outdated website that frustrates visitors or is difficult for your team to edit.",
-    "intro": "Build or redesign responsive WordPress websites with a clear user journey, reusable components and maintainable custom themes.",
+    "headline": "Custom WordPress websites your team can manage",
+    "intro": "Need a new website or a redesign that is easier to use? We build responsive custom WordPress themes around your content, services and customer enquiry journey.",
     "items": [
       "Mobile-first page layouts and accessible navigation",
       "Custom theme development and editable content structures",
@@ -38,7 +40,8 @@ export const operations = [
     "mark": "03",
     "tag": "Development",
     "problem": "Your plugins and systems cannot handle the workflow your business actually needs.",
-    "intro": "Extend your WordPress site with maintainable custom functionality and integrations, using supported APIs and admin-managed permissions.",
+    "headline": "Custom WordPress plugins and API integrations that fit your workflow",
+    "intro": "Your business should not have to fit the limitations of off-the-shelf plugins. We build and configure custom WordPress functionality, notifications and API integrations around your actual requirements.",
     "items": [
       "Custom plugin development and existing plugin configuration",
       "REST APIs, webhooks, automation and CRM integrations",
@@ -54,7 +57,8 @@ export const operations = [
     "mark": "04",
     "tag": "Ecommerce",
     "problem": "Orders, bookings, checkout and notifications do not match the business process.",
-    "intro": "Repair and improve WooCommerce and booking journeys, from service selection through checkout and order confirmation.",
+    "headline": "Fix your WooCommerce checkout and appointment booking journey",
+    "intro": "Customers should be able to book or order without broken forms, missing orders or inconsistent notifications. We trace each step from selection and checkout to linked records and confirmations.",
     "items": [
       "Checkout, order status, booking and appointment workflows",
       "Product, pricing and payment configuration",
@@ -70,7 +74,8 @@ export const operations = [
     "mark": "05",
     "tag": "Performance",
     "problem": "Slow mobile pages, layout shifts or recurring operational problems.",
-    "intro": "Investigate real performance bottlenecks and improve load time, stability and usability without blindly installing more plugins.",
+    "headline": "WordPress speed optimization for slow and unstable pages",
+    "intro": "Slow pages, layout shifts and unresponsive menus can frustrate customers. We measure the bottleneck, target the necessary changes and compare performance before and after.",
     "items": [
       "Core Web Vitals, mobile performance and asset audits",
       "Images, caching, JavaScript and CSS optimization",
@@ -86,7 +91,8 @@ export const operations = [
     "mark": "06",
     "tag": "Organic search",
     "problem": "Important pages are hard to discover, poorly structured or not being indexed correctly.",
-    "intro": "Make your website easier for search engines and visitors to understand, with evidence-led technical fixes and on-page optimization.",
+    "headline": "Technical SEO that helps search engines understand your website",
+    "intro": "If important pages are missing from search or showing the wrong information, we identify the technical barriers and improve page structure, indexing signals and internal links.",
     "items": [
       "Search Console, crawlability, indexing and sitemap checks",
       "Page titles, headings, internal links, canonical URLs and structured data",
@@ -102,7 +108,8 @@ export const operations = [
     "mark": "07",
     "tag": "Measurement",
     "problem": "Reports show traffic, but you cannot tell which visits generate valuable enquiries or bookings.",
-    "intro": "Configure GA4 and Google Tag Manager around real customer actions, with privacy-aware measurement and validation.",
+    "headline": "Measure enquiries, bookings and purchases with GA4 and GTM",
+    "intro": "Traffic reports are not enough if you cannot tell which visits lead to real enquiries or orders. We configure meaningful events, consent-aware tracking and attribution checks around your actual customer journey.",
     "items": [
       "GA4, GTM, event configuration and conversion debugging",
       "Booking, form, checkout and purchase attribution",
@@ -118,7 +125,8 @@ export const operations = [
     "mark": "08",
     "tag": "Paid search",
     "problem": "Ads spend without clear booking or sales evidence, or delivery unexpectedly stalls.",
-    "intro": "Plan, audit and optimize Google Ads campaigns around meaningful customer outcomes, connecting landing pages, conversion tracking and performance reporting.",
+    "headline": "Google Ads management focused on meaningful customer actions",
+    "intro": "Ads spending without clear results, or not serving at all? We review campaign targeting, search intent, landing pages and conversion goals so decisions are based on relevant outcomes.",
     "items": [
       "Search and Performance Max campaign setup and optimization",
       "Keyword, search-term, location, ad asset and landing page reviews",
@@ -134,7 +142,8 @@ export const operations = [
     "mark": "09",
     "tag": "Ongoing support",
     "problem": "Multiple tools, websites and channels need technical ownership, but your team lacks time.",
-    "intro": "Get one coordinated technical support engagement across your website, measurement, search and business integrations.",
+    "headline": "Ongoing digital operations support without juggling multiple suppliers",
+    "intro": "Need someone to keep your website, integrations, SEO, analytics and campaigns working together? Agree a recurring support scope and a prioritized task list with one technical partner.",
     "items": [
       "Prioritized issue tracking and preventive website maintenance",
       "Coordinated SEO, analytics and paid search reporting",

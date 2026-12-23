@@ -3,20 +3,29 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import WordPressCaseStudy from '../../components/WordPressCaseStudy.astro';
 export const prerender = true;
 ---
-<SiteLayout title="Auto MOT Centre | WordPress Booking & WooCommerce Case Study" description="How Islah Web Service works on WordPress appointment booking, WooCommerce checkout and conversion tracking for Auto MOT Centre in London.">
+<SiteLayout title="Auto MOT Centre | Custom WordPress, DVSA API & Google Ads Case Study" description="Bashir Ahmed built Auto MOT Centre’s custom WordPress theme, booking and WhatsApp notification plugins, DVSA MOT checker, and manages SEO, conversion tracking and Google Ads.">
   <WordPressCaseStudy name="Auto MOT Centre"
-    title="Auto MOT Centre: connecting appointments and orders."
-    lead="WordPress technical support for an MOT booking journey, from a customer choosing a slot to WooCommerce order confirmation and measurement."
-    website="https://www.automotcentre.com/mot-booking/"
-    websiteLabel="View public booking page"
-    challenge="An appointment workflow spans the booking form, checkout and order records. A form start or button click alone does not establish that a customer completed the next stage."
-    approach="Worked on the existing WordPress booking integration and WooCommerce journey rather than rebuilding the site. Separated booking stages and service purchase signals, while preserving existing records and functionality."
-    scope={['WordPress and PHP plugin development','WooCommerce orders and checkout','Appointment workflow diagnostics','Google Tag Manager and GA4']}
-    work={[
-      {title:'Appointment and checkout flow',description:'Worked on the appointment handoff to checkout and order-received stage. The booking action and WooCommerce order outcome were treated as separate business events.'},
-      {title:'Booking administration',description:'Technical work on appointment management and order linkage, including diagnosing mismatches between appointment and order records.'},
-      {title:'Conversion measurement',description:'Configured separate booking and purchase signals in Tag Manager and Analytics to avoid treating form starts as completed orders.'}
+    title="Auto MOT Centre: from custom WordPress development to digital operations."
+    lead="Bashir Ahmed built the garage’s custom WordPress theme and booking functionality, developed an MOT checker using the DVSA API and a custom WhatsApp appointment notification plugin, and manages its search marketing and measurement."
+    website="https://www.automotcentre.com/"
+    websiteLabel="View public website"
+    publicLinks={[
+      {label:'Explore the MOT booking journey',href:'https://www.automotcentre.com/mot-booking/'},
+      {label:'Explore the free DVSA MOT checker',href:'https://www.automotcentre.com/check-mot-status/'}
     ]}
-    evidence="The public MOT booking page is accessible and displays the slot-selection journey. This is evidence of the visible workflow, not a claim about bookings generated, advertising returns or every checkout path. No customer records are shown."
+    challenge="A local garage needs a professional website that helps drivers find the right service, check their MOT history and book an appointment. Behind the scenes, appointment records, service orders, notifications and campaign reporting must work together."
+    approach="Built a bespoke WordPress solution around the garage’s customer journey, then continued technical support, search optimization and Google Ads management. Each stage is measured separately so a visit, appointment handoff and order are not confused."
+    projectType="Custom WordPress development & ongoing digital operations"
+    scope={['Custom WordPress theme development','PHP and custom plugin development','WooCommerce appointment booking','DVSA MOT History API integration','WhatsApp appointment notification integration','On-page and technical SEO','Google Analytics 4 and Tag Manager','Google Ads campaign management']}
+    work={[
+      {title:'Custom WordPress theme',description:'Designed and built the garage’s bespoke theme, including service pages, navigation and customer enquiry and booking routes.'},
+      {title:'Appointment booking and WooCommerce',description:'Developed the appointment workflow and worked on checkout handoff, pending appointment records, linked WooCommerce orders and order-received confirmation. Booking and purchase are measured as distinct stages.'},
+      {title:'WhatsApp appointment notifications',description:'Built a custom WordPress plugin for sending appointment notifications through WhatsApp. The plugin was designed to give the garage team timely appointment information through a familiar messaging channel.'},
+      {title:'DVSA MOT checker',description:'Built the public MOT checker using the DVSA API. Drivers can enter a UK registration to look up MOT expiry, history, mileage, pass/fail results and advisory information.'},
+      {title:'Website SEO and ongoing technical care',description:'Maintains service content, technical SEO, indexing checks, on-page optimization and improvements to the journey from search to the relevant service.'},
+      {title:'GA4, GTM and conversion measurement',description:'Configured tracking for booking stages and service purchase signals, distinguishing a form start from a booking handoff or order. Reviews attribution alongside booking and order records.'},
+      {title:'Google Ads campaign management',description:'Manages the garage’s Google Ads campaign, including targeting, assets, search intent, budget monitoring, conversion goals and performance reporting.'}
+    ]}
+    evidence="The public website, MOT checker and booking page show the customer-facing result of this work. The project demonstrates custom theme and plugin development, external API integration, ecommerce, and ongoing marketing operations. Explore the public features below to see the customer-facing implementation."
   />
 </SiteLayout>

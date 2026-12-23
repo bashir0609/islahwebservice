@@ -147,8 +147,8 @@ export const operations = [
 export const operationsProjects = [
   {
     "title": "Auto MOT Centre",
-    "label": "WordPress · WooCommerce · Google Ads",
-    "description": "Website and MOT booking operations, checkout and order workflows, analytics and conversion tracking, and paid search campaign management.",
+    "label": "Custom WordPress · DVSA API · Google Ads",
+    "description": "Custom WordPress theme, WooCommerce appointment booking, WhatsApp notification plugin, DVSA MOT checker, SEO, analytics and Google Ads campaign management.",
     "href": "https://www.automotcentre.com/",
     "link": "Visit website",
     "detailsHref": "/portfolio/auto-mot-centre"

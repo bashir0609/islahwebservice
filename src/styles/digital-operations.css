@@ -29,3 +29,7 @@
 .ops-card p,.ops-project-copy p:not(.ops-kicker){font-size:16px}.ops-section-head>p{font-size:16px}.ops-card li,.ops-scope li{font-size:15px}.ops-ticket li small{font-size:13px}.ops-secondary-links a{font-size:15px}
 
 #research-outbound-pricing{scroll-margin-top:100px}
+
+/* Selected work now has four projects; keep cards balanced at desktop and tablet widths. */
+.ops-project-visual.project-3{background:#242b48;color:#fff}.ops-project-visual.project-3 .project-art b{font-size:clamp(16px,2vw,25px)}
+@media(min-width:601px){.ops-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1150px){.ops-project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

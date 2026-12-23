@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/digital-operations.css';
+export const prerender = true;
+---
+<SiteLayout title="Enflow — SaaS Data Enrichment & API Orchestration" description="Explore Enflow, an Islah Web Service software project demonstrating Python, Django, Vue, PostgreSQL, provider routing, data enrichment and API integrations.">
+  <div class="ops-inner container">
+    <nav class="ops-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/portfolio">Portfolio</a><span aria-hidden="true">/</span><span aria-current="page">Enflow</span></nav>
+    <header class="ops-page-hero">
+      <p class="ops-kicker">SOFTWARE DEVELOPMENT / SAAS PRODUCT</p>
+      <h1>Enflow: data workflows, connected.</h1>
+      <p class="ops-lead">A unified platform for managing data providers, searching and enriching business records, and processing bulk operations with customer-owned API keys.</p>
+      <div class="ops-actions"><a class="ops-button" href="https://www.enflow.click/" rel="external">Explore Enflow ↗</a><a class="ops-button secondary" href="/free-consultation">Discuss an integration</a></div>
+    </header>
+    <section class="ops-section ops-service-content" aria-labelledby="enflow-problem">
+      <div><p class="ops-kicker">THE CHALLENGE</p><h2 id="enflow-problem">Multiple APIs. One workflow.</h2><p>Working with several data providers can mean maintaining separate integrations, managing credentials and quotas, and reconciling inconsistent responses. Enflow brings these operations into a shared application rather than requiring a separate workflow for each provider.</p><p class="ops-kicker">THE SOLUTION</p><p>Islah Web Service developed Enflow around a provider orchestration layer, a web interface for data operations, and a REST API for programmatic integration.</p></div>
+      <aside class="ops-scope"><p class="ops-kicker">TECHNOLOGY</p><ul><li>Python and Django backend</li><li>Vue frontend</li><li>PostgreSQL for production data</li><li>REST / OpenAPI integrations</li><li>Asynchronous bulk processing</li></ul><p class="ops-kicker">PROJECT TYPE</p><strong>Independent software product</strong></aside>
+    </section>
+    <section class="ops-section" aria-labelledby="enflow-capabilities"><p class="ops-kicker">DEVELOPMENT CAPABILITIES</p><h2 id="enflow-capabilities">What the platform brings together.</h2>
+      <div class="ops-card-grid">
+        <article class="ops-card"><p class="ops-kicker">01 / API MANAGEMENT</p><h3>Provider routing</h3><p>Provider priorities, quota visibility, key rotation and fallback across configured services.</p></article>
+        <article class="ops-card"><p class="ops-kicker">02 / DATA OPERATIONS</p><h3>Search, enrichment &amp; verification</h3><p>People and company research, business-record enrichment, email checks and website intelligence.</p></article>
+        <article class="ops-card"><p class="ops-kicker">03 / AUTOMATION</p><h3>Bulk workflows</h3><p>CSV imports, column mapping, asynchronous job processing and progress tracking, with a unified API for other applications.</p></article>
+      </div>
+      <p class="ops-boundary">Enflow is an independent product in active development. Available operations depend on configured provider access and quotas. This case study describes implemented capabilities, not a claim about customer numbers, financial returns or commercial readiness.</p>
+    </section>
+    <section class="ops-final"><div><p class="ops-kicker">BUILD SOMETHING CONNECTED</p><h2>Need a custom workflow or API integration?</h2><p>Discuss your requirements and the systems you want to connect.</p></div><a class="ops-button" href="/free-consultation">Request a consultation ↗</a></section>
+  </div>
+</SiteLayout>

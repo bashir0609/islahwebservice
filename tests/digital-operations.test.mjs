@@ -24,3 +24,5 @@ test('legacy research and outbound pricing remains directly accessible',()=>{
  assert.ok(readFileSync('src/components/OperationsPage.astro','utf8').includes('href="#'+target+'"'));
  assert.ok(pricing.includes('href="/request-sample"'));
 });
+
+ test('Enflow is featured as a software project with its own sitemap route',()=>{const project=operationsProjects.find(item=>item.title==='Enflow');assert.ok(project);assert.equal(project.href,'https://www.enflow.click/');assert.equal(project.detailsHref,'/portfolio/enflow');assert.ok(STATIC_PUBLIC_PATHS.includes(project.detailsHref));assert.ok(readFileSync('src/pages/portfolio/enflow.astro','utf8').includes(project.href));assert.ok(readFileSync('src/components/OperationsProjects.astro','utf8').includes('project.detailsHref'));});

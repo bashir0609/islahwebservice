@@ -165,6 +165,14 @@ export const operationsProjects = [
     "description": "An integrated marketing workspace for connected Google products and WordPress site management, with authorization and approval workflows.",
     "href": "https://suitehelm.cold-bar-a065.workers.dev/",
     "link": "Explore public website"
+  },
+  {
+    "title": "Enflow",
+    "label": "SaaS · Python · API orchestration",
+    "description": "A data enrichment platform with provider routing, API key management, email verification, bulk processing and workflow integrations.",
+    "href": "https://www.enflow.click/",
+    "link": "Visit platform",
+    "detailsHref": "/portfolio/enflow"
   }
 ] as const;
 export const operationsFaqs = [

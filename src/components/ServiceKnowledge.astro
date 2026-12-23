@@ -1,16 +1,18 @@
 ---
 import {serviceKnowledge} from '../data/service-knowledge';
 import {listOfflinePublishedBlogs} from '../content/offline.mjs';
-interface Props { slug:keyof typeof serviceKnowledge; title:string; }
-const {slug,title}=Astro.props;
+interface Props { slug:keyof typeof serviceKnowledge; title:string; mode?: "overview" | "guides"; }
+const {slug,title,mode="overview"}=Astro.props;
 const knowledge=serviceKnowledge[slug];
 const records=await listOfflinePublishedBlogs();
 const guides=knowledge.guides.map(slug=>records.find(record=>record.slug===slug)).filter(Boolean);
 ---
-<section class="knowledge-panel" aria-labelledby="knowledge-title">
-  <div><p class="eyebrow">SERVICE OVERVIEW</p><h2 id="knowledge-title">How we help with {title.toLowerCase()}.</h2><p>{knowledge.answer}</p><p>Meet <a href="/authors/bashir-ahmed">Bashir Ahmed, founder and WordPress developer</a>, or explore the <a href="/portfolio">project portfolio</a>.</p></div>
-  <aside aria-label="Related practical guides"><h3>Useful guides for your project</h3><ul>{guides.map(guide=><li><a href={'/blog/'+guide.slug}>{guide.title}</a></li>)}</ul><a href="#service-enquiry" class="knowledge-cta">Discuss this service →</a></aside>
-</section>
+{mode === 'overview' ? <section class="knowledge-panel knowledge-overview" aria-labelledby="knowledge-title">
+  <div><p class="eyebrow">SERVICE OVERVIEW</p><h2 id="knowledge-title">How we can help.</h2><p>{knowledge.answer}</p><p>Meet <a href="/authors/bashir-ahmed">Bashir Ahmed, founder and WordPress developer</a>, and explore our <a href="/portfolio">real project examples</a>.</p></div><aside class="knowledge-next"><p class="eyebrow">YOUR NEXT STEP</p><h3>Discuss your requirements.</h3><p>Tell us what you want to fix, build or improve. We agree the scope and price before starting.</p><a class="knowledge-cta" href="#service-enquiry">Discuss this service →</a></aside>
+</section> : <section class="knowledge-panel knowledge-guides" aria-labelledby="service-guides-title">
+  <div><p class="eyebrow">PRACTICAL RESOURCES</p><h2 id="service-guides-title">Useful guides for your project</h2><p>Explore relevant technical topics and prepare a clearer project brief.</p></div>
+  <aside aria-label="Related practical guides"><ul>{guides.map(guide=><li><a href={'/blog/'+guide.slug}>{guide.title}</a></li>)}</ul><a href="#service-enquiry" class="knowledge-cta">Discuss this service →</a></aside>
+</section>}
 <style>
-.knowledge-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,44px);padding:clamp(20px,4vw,36px);border:1px solid #d8d9d4;border-radius:14px;background:#f8f8f6;margin-block:32px;align-items:start}.knowledge-panel h2{font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.035em}.knowledge-panel h3{font-size:19px}.knowledge-panel p,.knowledge-panel li{font-size:15px;line-height:1.65}.knowledge-panel ul{padding-left:20px}.knowledge-panel li{margin-bottom:10px}.knowledge-panel a{color:#a72b09;text-decoration:underline;overflow-wrap:anywhere}.knowledge-cta{display:inline-flex;min-height:44px;align-items:center;font-weight:700}@media(max-width:760px){.knowledge-panel{grid-template-columns:1fr}}
+.knowledge-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,44px);padding:clamp(20px,4vw,36px);border:1px solid #d8d9d4;border-radius:14px;background:#f8f8f6;margin-block:32px;align-items:start}.knowledge-panel h2{font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.035em}.knowledge-panel h3{font-size:19px}.knowledge-panel p,.knowledge-panel li{font-size:15px;line-height:1.65}.knowledge-next{border-left:1px solid #d8d9d4;padding-left:24px}.knowledge-panel ul{padding-left:20px}.knowledge-panel li{margin-bottom:10px}.knowledge-panel a{color:#a72b09;text-decoration:underline;overflow-wrap:anywhere}.knowledge-cta{display:inline-flex;min-height:44px;align-items:center;font-weight:700}@media(max-width:760px){.knowledge-panel{grid-template-columns:1fr}.knowledge-next{padding-left:0;border-left:0;border-top:1px solid #d8d9d4;padding-top:16px}}
 </style>

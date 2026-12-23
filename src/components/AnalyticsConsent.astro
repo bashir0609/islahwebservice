@@ -8,8 +8,8 @@ const enabled = import.meta.env.PROD && import.meta.env.PUBLIC_SITE_INDEXABLE ==
   </div>
   <section id="analytics-choice" data-analytics-banner hidden aria-labelledby="analytics-title" class="analytics-choice">
     <h2 id="analytics-title">Your analytics choice</h2>
-    <p>With your permission, we use Google Analytics through Google Tag Manager to understand website visits and successful enquiries. Optional analytics stay off until you allow them. Your enquiry works either way.</p>
-    <p><a href="/privacy-policy">Read our privacy notice</a></p>
+    <p>Optional Google Analytics (via Tag Manager) helps us understand visits and enquiries. It stays off unless you allow it. Your enquiry works either way.</p>
+    <p class="analytics-policy"><a href="/privacy-policy">Privacy notice</a></p>
     <p data-analytics-status role="status" class="analytics-status"></p>
     <div class="analytics-actions">
       <button type="button" class="button secondary" data-analytics-reject>Keep analytics off</button>
@@ -35,5 +35,13 @@ const enabled = import.meta.env.PROD && import.meta.env.PUBLIC_SITE_INDEXABLE ==
   .analytics-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem; }
   .analytics-actions button { flex:1 1 12rem; justify-content:center; cursor:pointer; }
   .analytics-actions button:disabled { cursor:default; opacity:.6; }
+  @media(max-width:600px){
+    .analytics-choice{inset:auto .75rem .75rem;padding:.85rem;max-height:64vh;border-radius:.8rem}
+    .analytics-choice h2{font-size:1.1rem;margin:0 0 .3rem}
+    .analytics-choice p{font-size:.875rem;line-height:1.4;margin:.3rem 0}
+    .analytics-choice .analytics-status{font-size:.75rem}
+    .analytics-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.6rem}
+    .analytics-actions button{padding:.6rem .45rem;min-height:44px;font-size:.78rem;line-height:1.2;text-align:center;white-space:normal}
+  }
   button:focus-visible { outline:3px solid #1d4c2d; outline-offset:3px; }
 </style>

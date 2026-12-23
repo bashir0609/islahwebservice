@@ -11,6 +11,6 @@ export async function GET() {
     const date = post.publishedAt ? new Date(post.publishedAt).toUTCString() : undefined;
     return `<item><title>${escapeXml(post.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid>${date ? `<pubDate>${date}</pubDate>` : ''}<description>${escapeXml(post.excerpt ?? '')}</description></item>`;
   }).join('');
-  const body = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Islah Web Service Blog</title><link>${origin}/blog</link><description>Practical B2B prospect research and data-quality guidance.</description>${items}</channel></rss>`;
+  const body = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Islah Web Service Blog</title><link>${origin}/blog</link><description>Practical WordPress troubleshooting, digital operations, B2B prospect research and data-quality guidance.</description>${items}</channel></rss>`;
   return new Response(body, {headers: {'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate'}});
 }

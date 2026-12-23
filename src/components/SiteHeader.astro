@@ -33,14 +33,14 @@ const current = (href: string) => {
         <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
       ))}
     </nav>
-    <a class="header-cta" href="/free-consultation">WordPress Support <span aria-hidden="true">↗</span></a>
+    <a class="header-cta" href="/wordpress-technical-support#service-enquiry">WordPress Support <span aria-hidden="true">↗</span></a>
     <details class="mobile-nav">
       <summary aria-label="Menu">Menu <span aria-hidden="true">☰</span></summary>
       <nav aria-label="Primary mobile">
         {primaryNav.map(item => (
           <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
         ))}
-        <a href="/free-consultation" class="mobile-call">WordPress Support ↗</a>
+        <a href="/wordpress-technical-support#service-enquiry" class="mobile-call">WordPress Support ↗</a>
       </nav>
     </details>
   </div>

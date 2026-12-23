@@ -121,6 +121,13 @@ for (const path of funnelPaths) {
  assert.ok(nodes.some(n=>n.name==='input' && n.attribs.name==='source_page'), 'Missing provenance '+path);
  assert.ok(nodes.some(n=>n.name==='a' && n.attribs.href==='/authors/bashir-ahmed'), 'Missing expert link '+path);
  assert.ok(nodes.some(n=>n.name==='a' && n.attribs.href?.startsWith('/blog/')), 'Missing related guide '+path);
+ const enquiryIndex=nodes.findIndex(n=>n.attribs?.id==='service-enquiry');
+ const guideIndex=nodes.findIndex(n=>n.attribs?.id==='service-guides-title');
+ assert.ok(guideIndex>enquiryIndex,'Practical guides should follow the enquiry form '+path);
+ for (const name of ['name','email','message','consent']) assert.ok(nodes.some(n=>n.attribs?.name===name && Object.hasOwn(n.attribs,'required')), 'Missing required field '+name+' '+path);
+ assert.ok(nodes.some(n=>n.name==='button' && Object.hasOwn(n.attribs,'data-analytics-reject')), 'Missing reject control '+path);
+ assert.ok(nodes.some(n=>n.name==='button' && Object.hasOwn(n.attribs,'data-analytics-accept')), 'Missing accept control '+path);
+
  assert.ok(nodes.some(n=>n.name==='script' && n.attribs.type==='application/ld+json' && (n.children ?? []).map(child=>child.data??'').join('').includes('"@type":"Service"')), 'Missing Service schema '+path);
 }
 

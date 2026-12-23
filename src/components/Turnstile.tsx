@@ -10,6 +10,7 @@ export default function Turnstile({ onToken, generation }: { onToken: (token: st
     const render = () => {
       if (id === undefined && element.current && api()) id = api()!.render(element.current, {
         sitekey, action: 'enquiry', callback: onToken,
+        size: element.current.clientWidth < 300 ? 'compact' : 'normal',
         'expired-callback': () => onToken(''), 'error-callback': () => onToken(''),
       });
     };

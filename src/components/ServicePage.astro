@@ -156,6 +156,8 @@ const related = detail.relatedSlugs
       </div>
     </section>
 
+    <ServiceEnquiry slug={funnelSlug} title={service.title} kind={service.slug === 'b2b-prospect-research' ? 'research' : 'consultation'} sourcePage={'/'+service.slug} proofHref={detail.caseStudyLink.href} proofLabel={detail.caseStudyLink.label} />
+    <ServiceKnowledge slug={funnelSlug} title={service.title} mode="guides" />
     {detail.recordFields && <section class="service-section research-records" aria-labelledby="record-fields-title">
       <div class="section-intro">
         <p class="eyebrow">YOUR PROSPECT RESEARCH DELIVERABLE</p>
@@ -276,7 +278,7 @@ const related = detail.relatedSlugs
       </div>
     </section>
 
-    <ServiceEnquiry slug={funnelSlug} title={service.title} kind={service.slug === 'b2b-prospect-research' ? 'research' : 'consultation'} sourcePage={'/'+service.slug} />
+
 
     <section class="service-final">
       <div>

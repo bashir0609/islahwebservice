@@ -120,7 +120,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage, serviceLabel
   return (
     <form action={`/api/${selectedKind}`} method="post" onSubmit={submit} className="enquiry-form" aria-busy={state === 'pending'}>
       <p className="notice" id="form-notice">
-        Please share your business details so we can respond to your enquiry. We use secure email and contact-management services to handle your request. Submitting this form does not subscribe you to marketing emails or automated outreach.
+        We use email and contact-management services to respond to your request. Submitting an enquiry does not subscribe you to marketing or automated outreach.
       </p>
 
       <input type="hidden" name="source_page" value={effectiveSource} />
@@ -153,21 +153,22 @@ export default function EnquiryForm({ kind = 'contact', sourcePage, serviceLabel
           <input name="company" autoComplete="organization" maxLength={200} disabled={state === 'pending'} />
         </label>
         <label>
-          Website <span>(optional, include https://)</span>
-          <input name="website" type="url" autoComplete="url" placeholder="https://example.com" maxLength={2048} disabled={state === 'pending'} />
+          Website <span>(optional)</span>
+          <input name="website" type="url" autoComplete="url" placeholder="https://example.com" onBlur={event => { const field=event.currentTarget; const value=field.value.trim(); if (/^(?:[a-z0-9-]+\.)+[a-z]{2,}(?::[0-9]+)?(?:[/?#][^\s]*)?$/i.test(value)) field.value="https://"+value; }} maxLength={2048} disabled={state === 'pending'} />
         </label>
       </div>
 
       <label>
         {selectedKind === 'consultation' ? 'Describe the issue or project' : 'Tell us about your project'} <span>(required)</span>
+        {servicePrompt && <small id="service-brief-help" className="service-brief-help">{servicePrompt}</small>}
         <textarea
           name="message"
-          rows={6}
+          rows={servicePrompt ? 4 : 6}
           required
           minLength={10}
           maxLength={serviceLabel ? 5000 - ('Service: '+serviceLabel+'\n\n').length : 5000}
-          aria-describedby="form-notice"
-          placeholder={servicePrompt ?? (
+          aria-describedby={servicePrompt ? "form-notice service-brief-help" : "form-notice"}
+          placeholder={servicePrompt ? "Tell us what you need…" : (
             selectedKind === 'setup'
               ? 'Tell us about your offer, target market, current email domain setup, and team timeline…'
               : selectedKind === 'management'

@@ -74,6 +74,8 @@ const { offer } = Astro.props;
       </div>
     </section>
 
+    <div id="enquiry"><ServiceEnquiry slug={offer.slug as FunnelSlug} title={offer.title} kind={offer.slug === 'one-time-setup' ? 'setup' : 'management'} sourcePage={offer.slug === 'one-time-setup' ? '/services' : '/campaign-management'} /></div>
+    <ServiceKnowledge slug={offer.slug as FunnelSlug} title={offer.title} mode="guides" />
     <section class="offer-section process-block" aria-labelledby="process-title">
       <div class="section-intro">
         <p class="eyebrow">DELIVERY PROCESS</p>
@@ -173,7 +175,7 @@ const { offer } = Astro.props;
       <FAQ items={offer.faqs} />
     </section>
 
-    <div id="enquiry"><ServiceEnquiry slug={offer.slug as FunnelSlug} title={offer.title} kind={offer.slug === 'one-time-setup' ? 'setup' : 'management'} sourcePage={offer.slug === 'one-time-setup' ? '/services' : '/campaign-management'} /></div>
+
 
     <section class="offer-final">
       <div>

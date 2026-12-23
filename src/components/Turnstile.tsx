@@ -6,6 +6,8 @@ export default function Turnstile({ onToken, generation }: { onToken: (token: st
   useEffect(() => {
     if (!sitekey) return;
     let id: string | undefined;
+    let timer: number | undefined;
+    const stopPolling = () => { if (timer !== undefined) { window.clearInterval(timer); timer = undefined; } };
     const api = () => (window as Window & { turnstile?: Widget }).turnstile;
     const render = () => {
       if (id === undefined && element.current && api()) id = api()!.render(element.current, {
@@ -13,6 +15,7 @@ export default function Turnstile({ onToken, generation }: { onToken: (token: st
         size: element.current.clientWidth < 300 ? 'compact' : 'normal',
         'expired-callback': () => onToken(''), 'error-callback': () => onToken(''),
       });
+      if (id !== undefined) stopPolling();
     };
     if (!document.querySelector('script[data-iws-turnstile]')) {
       const script = document.createElement('script');
@@ -20,8 +23,8 @@ export default function Turnstile({ onToken, generation }: { onToken: (token: st
       script.async = true; script.dataset.iwsTurnstile = 'true'; document.head.appendChild(script);
     }
     render();
-    const timer = window.setInterval(render, 250);
-    return () => { window.clearInterval(timer); if (id !== undefined) api()?.remove(id); };
+    if (id === undefined) timer = window.setInterval(render, 250);
+    return () => { stopPolling(); if (id !== undefined) api()?.remove(id); };
   }, [sitekey, onToken, generation]);
   return <div ref={element} role="group" aria-label="Spam protection" />;
 }

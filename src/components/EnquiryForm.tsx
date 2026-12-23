@@ -1,5 +1,5 @@
 import Turnstile from './Turnstile';
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import FormFeedback from './FormFeedback';
 import { trackEnquirySubmission } from '../analytics/browser';
 import { parseEnquirySuccess } from './enquiry-response';
@@ -36,6 +36,8 @@ function resolveSourcePage(provided?: string, fallbackKind?: EnquiryKind): strin
 }
 
 export default function EnquiryForm({ kind = 'contact', sourcePage, serviceLabel, servicePrompt, serviceCta, analyticsSourcePage }: EnquiryFormProps) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
   const [state, setState] = useState<'idle' | 'pending' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
   const [selectedKind, setSelectedKind] = useState<EnquiryKind>(kind);
@@ -108,6 +110,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage, serviceLabel
   }
 
   const getButtonText = () => {
+    if (!ready) return 'Preparing enquiry form…';
     if (state === 'pending') return 'Sending enquiry…';
     if (serviceCta) return serviceCta;
     if (selectedKind === 'setup') return 'Request One-Time Setup';
@@ -198,7 +201,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage, serviceLabel
       </label>
 
       <Turnstile onToken={setToken} generation={generation} />
-      <button className="button primary" type="submit" disabled={state === 'pending'}>
+      <button className="button primary" type="submit" disabled={!ready || state === 'pending'}>
         {getButtonText()}
         <span aria-hidden="true">↗</span>
       </button>

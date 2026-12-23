@@ -81,3 +81,17 @@ test('all 17 existing service and offer paths use dedicated enquiry funnels',asy
  assert.ok(funnel.includes('id="service-enquiry"'));
  assert.ok(funnel.includes('serviceLabel={title}'));
 });
+
+test('service enquiry hydrates near the viewport while standalone forms remain eager',()=>{
+ const funnel=readFileSync('src/components/ServiceEnquiry.astro','utf8');
+ const form=readFileSync('src/components/EnquiryForm.tsx','utf8');
+ const page=readFileSync('src/pages/[slug].astro','utf8');
+ const captcha=readFileSync('src/components/Turnstile.tsx','utf8');
+ assert.ok(funnel.includes('client:visible={{rootMargin: "800px"}}'));
+ assert.ok(page.includes('<EnquiryForm client:load'));
+ assert.ok(form.includes('disabled={!ready || state ==='));
+ assert.ok(form.includes("if (!ready) return 'Preparing enquiry form…'"));
+ assert.ok(form.includes('Please complete the security check before submitting.'));
+ assert.ok(captcha.includes('if (id !== undefined) stopPolling()'));
+ assert.ok(captcha.includes("action: 'enquiry'"));
+});

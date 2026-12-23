@@ -13,7 +13,7 @@ const funnel=serviceFunnels[slug];
     <ul><li>Clear deliverables, costs and next steps.</li><li>No obligation to proceed.</li></ul><p><a href={sourcePage === '/services' && kind==='consultation' ? '/pricing' : '/pricing#research-outbound-pricing'}>How we scope and price work</a>.</p>{proofHref && proofLabel && <p><a href={proofHref}>{proofLabel}</a>. Published research case studies show data deliverables, not campaign outcomes.</p>}
     <p>Prefer email? <a href={`mailto:hello@islahwebservice.com?subject=${encodeURIComponent(title+' enquiry')}`}>Email us about this service.</a></p>
   </div>
-  <EnquiryForm client:load kind={kind} sourcePage={sourcePage} serviceLabel={title} servicePrompt={funnel.prompt} serviceCta={funnel.cta} analyticsSourcePage={'/'+slug} />
+  <EnquiryForm client:visible={{rootMargin: "800px"}} kind={kind} sourcePage={sourcePage} serviceLabel={title} servicePrompt={funnel.prompt} serviceCta={funnel.cta} analyticsSourcePage={'/'+slug} />
 </section>
 <style>
 .service-enquiry{scroll-margin-top:100px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start;padding:clamp(20px,4vw,48px);border:1px solid #d8d9d4;border-radius:16px;background:#f8f8f6;margin-block:40px 64px}

@@ -1,0 +1,64 @@
+---
+const offers = [
+  {
+    id:'fixed-repair', label:'ONE-OFF · FIXED QUOTE', title:'WordPress Problem Fix',
+    problem:'Something is broken, slow or stopping customers from completing an action.',
+    deliverables:['Review the reported issue and agree the repair scope.','Correct the agreed problem and verify the affected workflow.','Explain what changed and any remaining risks.'],
+    factors:'The affected pages, reproducibility, plugin or hosting dependencies and access required.',
+    services:[{label:'WordPress errors & technical support',slug:'wordpress-technical-support'},{label:'WooCommerce & booking repair',slug:'woocommerce-support'},{label:'Speed & reliability',slug:'website-performance'},{label:'On-page & technical SEO',slug:'technical-seo'}],
+    cta:'Request a repair quote',href:'/wordpress-technical-support#service-enquiry',proof:'/portfolio/e12-autos',proofLabel:'See E12 Autos technical support'
+  },
+  {
+    id:'project-build', label:'DEFINED PROJECT · CUSTOM QUOTE', title:'Build or Integrate',
+    problem:'You need a new website, a feature, a custom plugin or measurement your current setup lacks.',
+    deliverables:['Confirm requirements, deliverables and acceptance criteria.','Build the agreed responsive website, integration or tracking setup.','Verify the implementation and document configuration and handover.'],
+    factors:'Number of templates, features, integrations, data migration, content and implementation complexity.',
+    services:[{label:'Website design & custom themes',slug:'wordpress-design-development'},{label:'Custom plugins & API integrations',slug:'wordpress-plugin-development'},{label:'WooCommerce & booking systems',slug:'woocommerce-support'},{label:'GA4 & GTM conversion tracking',slug:'analytics-conversion-tracking'}],
+    cta:'Discuss a build or integration',href:'/free-consultation#enquiry-form',proof:'/portfolio/auto-mot-centre',proofLabel:'See AMC’s custom theme, booking and DVSA API'
+  },
+  {
+    id:'ongoing-support', label:'RECURRING · MONTHLY SCOPE', title:'Digital Operations Partner',
+    problem:'Your website, search marketing and analytics need ongoing technical ownership.',
+    deliverables:['Agree recurring maintenance, support and reporting responsibilities.','Maintain a single prioritized backlog and review progress.','Coordinate website, SEO, measurement and advertising work within scope.'],
+    factors:'Number of sites and accounts, support capacity, responsibilities, reporting frequency and response windows.',
+    services:[{label:'Ongoing digital operations',slug:'digital-operations-support'},{label:'Google Ads management',slug:'google-ads-management'},{label:'Technical SEO',slug:'technical-seo'},{label:'Analytics & conversion tracking',slug:'analytics-conversion-tracking'}],
+    cta:'Request a recurring support quote',href:'/digital-operations-support#service-enquiry',proof:'/portfolio/auto-mot-centre',proofLabel:'See AMC’s ongoing digital operations'
+  },
+] as const;
+---
+<section class="ops-section" id="offers" aria-labelledby="offers-title">
+  <div class="ops-section-head"><div><p class="ops-kicker">CHOOSE THE RIGHT ENGAGEMENT</p><h2 id="offers-title">Three ways to work with us.</h2></div><p>Start with the work you need, not an arbitrary package size. Every engagement begins with agreed deliverables and a written quote.</p></div>
+  <div class="ops-card-grid pricing-offers">
+    {offers.map(offer => <article class="ops-card pricing-offer" id={offer.id}>
+      <p class="ops-kicker">{offer.label}</p>
+      <h3>{offer.title}</h3>
+      <p>{offer.problem}</p>
+      <h4>What you receive</h4>
+      <ul>{offer.deliverables.map(item=><li>{item}</li>)}</ul>
+      <h4>What determines your quote</h4>
+      <p>{offer.factors}</p>
+      <h4>Choose a specific service</h4>
+      <ul class="pricing-service-links">{offer.services.map(item=><li><a href={'/'+item.slug}>{item.label} ↗</a></li>)}</ul>
+      <p class="pricing-proof"><a href={offer.proof}>{offer.proofLabel} ↗</a></p>
+      <a class="ops-button pricing-cta" href={offer.href}>{offer.cta} ↗</a>
+    </article>)}
+  </div>
+  <p class="ops-boundary"><strong>Separate costs:</strong> Media spend, hosting, subscriptions and premium licenses are separate from service fees unless explicitly included in your written quote. Larger migrations, additional features or new work outside the agreement are separately scoped. No purchases or ad spend begin without agreement.</p>
+</section>
+<section class="ops-section ops-service-content" aria-labelledby="quote-process">
+  <div><p class="ops-kicker">HOW YOUR QUOTE WORKS</p><h2 id="quote-process">Know what you are paying for.</h2><p>There is no obligation to proceed when you enquire. A simple fix and a complex integration require different work, so we confirm the price against a specific scope instead of advertising a misleading flat fee.</p><a href="/free-consultation#enquiry-form" class="ops-button">Describe your project ↗</a></div>
+  <div class="ops-steps">
+    <article><h3>01 / Share your brief</h3><p>Send the website URL, the issue or desired feature, the affected workflow and any deadline. Never send passwords in the form.</p></article>
+    <article><h3>02 / Approve the quote</h3><p>We confirm the proposed scope, deliverables, price, timing and any required access. If deeper investigation is needed, its scope and cost are agreed separately first.</p></article>
+    <article><h3>03 / Delivery and handover</h3><p>We carry out the agreed work, verify the relevant result and record what was changed. Extra work requires a new agreement.</p></article>
+  </div>
+</section>
+<section class="ops-section" aria-labelledby="pricing-faq-title">
+  <p class="ops-kicker">BEFORE YOU BOOK</p><h2 id="pricing-faq-title">Pricing questions.</h2>
+  <div class="ops-faq">
+    <details><summary>Do I need monthly support for a one-off problem?<span aria-hidden="true">+</span></summary><p>No. Start with a defined repair or project. Recurring support is a separate option if you need regular maintenance or marketing operations.</p></details>
+    <details><summary>Can I get a quote before giving website access?<span aria-hidden="true">+</span></summary><p>Share the public URL and describe the issue first. We will clarify scope and any access needed. If inspection is necessary to finalize a quote, we agree that step before proceeding.</p></details>
+    <details><summary>What if the requested work changes?<span aria-hidden="true">+</span></summary><p>We explain the new requirements and agree the revised cost and timing before starting additional work.</p></details>
+    <details><summary>Is Google Ads spend included in the service fee?<span aria-hidden="true">+</span></summary><p>No. Advertising spend is separate from management fees and follows an independently agreed budget. Rankings, lead volumes and advertising returns are not guaranteed.</p></details>
+  </div>
+</section>

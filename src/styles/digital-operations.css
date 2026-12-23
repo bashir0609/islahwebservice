@@ -42,3 +42,12 @@
 /* Project cards continue to wrap naturally as proof grows. */
 .ops-project-visual.project-4{background:#263b42;color:#fff}
 @media(min-width:1150px){.ops-project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Pricing: retain the shared service-card layout and keep quote actions aligned. */
+#offers,.pricing-offer{scroll-margin-top:100px}
+.pricing-offer h4{font-size:15px;font-weight:750;line-height:1.4;margin:8px 0 0}
+.pricing-offer ul{margin:7px 0 16px}
+.pricing-service-links li{margin-bottom:5px}
+.pricing-service-links a,.pricing-proof a{color:var(--ops-accent-text);text-decoration:underline;text-underline-offset:3px}
+.pricing-offer .pricing-proof{font-size:14px;margin:0 0 20px}
+.pricing-offer .pricing-cta{margin-top:auto;width:100%;text-align:center;justify-content:center}

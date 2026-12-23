@@ -33,3 +33,8 @@
 /* Selected work now has four projects; keep cards balanced at desktop and tablet widths. */
 .ops-project-visual.project-3{background:#242b48;color:#fff}.ops-project-visual.project-3 .project-art b{font-size:clamp(16px,2vw,25px)}
 @media(min-width:601px){.ops-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1150px){.ops-project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Repair journey: two proof cards with accessible in-page destinations. */
+#repair-examples,#enquiry-form{scroll-margin-top:24px}
+.repair-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.repair-cases{grid-template-columns:1fr}}

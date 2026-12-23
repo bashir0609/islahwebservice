@@ -226,7 +226,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
     )}</p>
     {(slug === 'industries' || slug === 'request-sample') && <SpecialistContext />}
   </section>
-  {enquiry && <div class="content-split">
+  {enquiry && <div class="content-split" id={slug === 'free-consultation' ? 'enquiry-form' : undefined}>
     <aside>
       <h2>A little context goes a long way.</h2>
       <p>Useful details to include:</p>

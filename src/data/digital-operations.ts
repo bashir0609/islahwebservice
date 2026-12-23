@@ -150,14 +150,16 @@ export const operationsProjects = [
     "label": "WordPress · WooCommerce · Google Ads",
     "description": "Website and MOT booking operations, checkout and order workflows, analytics and conversion tracking, and paid search campaign management.",
     "href": "https://www.automotcentre.com/",
-    "link": "Visit website"
+    "link": "Visit website",
+    "detailsHref": "/portfolio/auto-mot-centre"
   },
   {
     "title": "E12 Autos",
     "label": "WordPress · Custom theme · SEO",
     "description": "Website maintenance, theme and content improvements, technical troubleshooting, search visibility and performance work.",
     "href": "https://www.e12autos.com/",
-    "link": "Visit website"
+    "link": "Visit website",
+    "detailsHref": "/portfolio/e12-autos"
   },
   {
     "title": "SuiteHelm",

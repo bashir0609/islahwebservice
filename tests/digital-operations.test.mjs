@@ -49,3 +49,18 @@ test('WordPress articles are distinguished from research articles in the index a
   assert.ok(source.includes('published: true'));assert.ok(source.includes('WordPress technical support')||source.includes('WooCommerce'));
  }
 });
+
+test('repair journey uses existing consultation endpoint and links real case studies',()=>{
+ const repairPage=readFileSync('src/components/OperationsPage.astro','utf8');
+ const form=readFileSync('src/components/EnquiryForm.tsx','utf8');
+ const route=readFileSync('src/pages/[slug].astro','utf8');
+ assert.ok(repairPage.includes('/free-consultation#enquiry-form'));
+ assert.ok(route.includes("'enquiry-form'"));
+ assert.ok(form.includes('Request Quote / Consultation'));
+ for (const [path,site] of [['/portfolio/auto-mot-centre','https://www.automotcentre.com/'],['/portfolio/e12-autos','https://www.e12autos.com/']]) {
+   assert.ok(STATIC_PUBLIC_PATHS.includes(path));
+   assert.ok(repairPage.includes(path));
+   assert.ok(operationsProjects.some(project=>project.href===site && project.detailsHref===path));
+   assert.ok(readFileSync('src/pages'+path+'.astro','utf8').includes(site));
+ }
+});

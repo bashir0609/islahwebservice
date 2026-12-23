@@ -107,7 +107,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
     if (selectedKind === 'setup') return 'Request One-Time Setup';
     if (selectedKind === 'management') return 'Request Ongoing Management';
     if (selectedKind === 'research') return 'Request Prospect Sample';
-    if (selectedKind === 'consultation') return 'Request Consultation';
+    if (selectedKind === 'consultation') return 'Request Quote / Consultation';
     return 'Send enquiry';
   };
 
@@ -152,7 +152,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
       </div>
 
       <label>
-        Tell us about your project <span>(required)</span>
+        {selectedKind === 'consultation' ? 'Describe the issue or project' : 'Tell us about your project'} <span>(required)</span>
         <textarea
           name="message"
           rows={6}
@@ -167,6 +167,8 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
               ? 'Tell us about your target accounts, required volume, and sales team capacity for handling leads…'
               : selectedKind === 'research'
               ? 'Describe your ideal customer profile: target industry, geography, company size, and decision-maker job titles…'
+              : selectedKind === 'consultation'
+              ? 'Which page is affected? What happens, and what should happen instead? Mention recent updates, error messages, or your project goals. No passwords or sensitive data…'
               : 'Share your website URL, technical problem, expected behavior, marketing goal or project requirements. Do not include passwords or sensitive data…'
           }
           disabled={state === 'pending'}

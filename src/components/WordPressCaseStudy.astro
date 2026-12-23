@@ -1,0 +1,23 @@
+---
+import '../styles/digital-operations.css';
+interface Props {
+  name: string;
+  title: string;
+  lead: string;
+  website: string;
+  websiteLabel: string;
+  challenge: string;
+  approach: string;
+  scope: string[];
+  work: {title: string; description: string}[];
+  evidence: string;
+}
+const {name,title,lead,website,websiteLabel,challenge,approach,scope,work,evidence} = Astro.props;
+---
+<div class="ops-inner container">
+  <nav class="ops-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/portfolio">Portfolio</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>
+  <header class="ops-page-hero"><p class="ops-kicker">WORDPRESS TECHNICAL SUPPORT / {name}</p><h1>{title}</h1><p class="ops-lead">{lead}</p><div class="ops-actions"><a class="ops-button" href={website} rel="external">{websiteLabel} ↗</a><a class="ops-button secondary" href="/free-consultation#enquiry-form">Request a repair quote ↗</a></div></header>
+  <section class="ops-section ops-service-content"><div><p class="ops-kicker">THE CHALLENGE</p><h2>The problem to solve.</h2><p>{challenge}</p><p class="ops-kicker">THE APPROACH</p><p>{approach}</p></div><aside class="ops-scope"><p class="ops-kicker">TECHNICAL SCOPE</p><ul>{scope.map(item=><li>{item}</li>)}</ul><p class="ops-kicker">PROJECT TYPE</p><strong>Existing WordPress website</strong></aside></section>
+  <section class="ops-section" aria-labelledby="implemented-work"><p class="ops-kicker">THE WORK</p><h2 id="implemented-work">What we worked on.</h2><div class="ops-card-grid">{work.map((item,index)=><article class="ops-card"><p class="ops-kicker">0{index+1} / TECHNICAL WORK</p><h3>{item.title}</h3><p>{item.description}</p></article>)}</div><div class="ops-boundary"><strong>Public result:</strong> {evidence}</div></section>
+  <section class="ops-final"><div><p class="ops-kicker">NEED A SIMILAR FIX?</p><h2>Let's diagnose your WordPress issue.</h2><p>We agree the work and quote before making changes to your website.</p></div><a class="ops-button" href="/free-consultation#enquiry-form">Request a repair quote ↗</a></section>
+</div>

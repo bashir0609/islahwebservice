@@ -105,7 +105,13 @@ for (const record of draftBlogs) {
   assert.ok(!pages.has(path) && !sitemapPaths.includes(path) && !rssPaths.includes(path), `draft leaked: ${path}`);
 }
 assert.ok(pages.has('/portfolio/enflow'), 'Enflow technical case study missing');
-const portfolioRoutes = [...pages.keys()].filter(path => path.startsWith('/portfolio/') && path !== '/portfolio/enflow');
+const technicalPortfolio = ['/portfolio/enflow', '/portfolio/auto-mot-centre', '/portfolio/e12-autos'];
+for (const path of technicalPortfolio) assert.ok(pages.has(path) && sitemapPaths.includes(path), 'Missing technical portfolio route '+path);
+const repairPage = pages.get('/wordpress-technical-support');
+assert.ok(repairPage.some(n => n.name === 'a' && n.attribs.href === '/free-consultation#enquiry-form'), 'Missing direct repair quote link');
+for (const path of technicalPortfolio.slice(1)) assert.ok(repairPage.some(n => n.name === 'a' && n.attribs.href === path), 'Missing repair case study link '+path);
+assert.ok(pages.get('/free-consultation').some(n => n.attribs?.id === 'enquiry-form'), 'Missing quote form anchor');
+const portfolioRoutes = [...pages.keys()].filter(path => path.startsWith('/portfolio/') && !technicalPortfolio.includes(path));
 assert.equal(portfolioRoutes.length, 15, 'live-verified portfolio route count changed');
 assert.ok(pages.has('/authors/bashir-ahmed'), 'published author route missing');
 const sourcePortfolio = manifest.records.filter(record => record.type === 'caseStudy');

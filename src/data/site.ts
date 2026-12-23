@@ -238,7 +238,7 @@ export const industries: IndustryItem[] = [
   {
     slug: 'professional-services',
     title: 'Professional Services',
-    metaTitle: 'Professional Services Lead Generation | Islah Web Service',
+    metaTitle: 'B2B Prospect Research for Professional Services | Islah Web Service',
     metaDescription: 'Account research and outbound messaging for consulting, legal, and financial advisory practices. Target C-suite executives and functional directors.',
     headline: 'B2B Lead Generation & Account Research for Professional Services',
     summary: 'Research organisations that fit your advisory, legal, accounting, or consulting brief.',
@@ -298,9 +298,9 @@ export const enquiryPages = [
   {
     slug: 'free-consultation',
     kind: 'consultation',
-    metaTitle: 'Request a WordPress & Digital Operations Consultation | Islah Web Service',
-    title: 'Discuss your WordPress or digital operations project.',
-    description: 'Tell us about the WordPress error, website improvement or wider digital operations project you need help with. We will review your requirements and follow up to agree the scope.',
-    tips: ['Website URL or current systems', 'The problem, required change, or marketing goal', 'Timeline and any relevant access constraints'],
+    metaTitle: 'Request a WordPress Repair Quote | Islah Web Service',
+    title: 'Request a repair quote or discuss your project.',
+    description: 'Share your WordPress website issue or wider digital operations requirements. We will review the scope and agree a quote before work begins.',
+    tips: ['Website URL and affected page (if applicable)', 'What went wrong, what should happen, and when it started', 'Any useful error message or recent change; no passwords', 'Your desired timeline or wider project requirements'],
   },
 ] as const;

@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import WordPressCaseStudy from '../../components/WordPressCaseStudy.astro';
+export const prerender = true;
+---
+<SiteLayout title="Auto MOT Centre | WordPress Booking & WooCommerce Case Study" description="How Islah Web Service works on WordPress appointment booking, WooCommerce checkout and conversion tracking for Auto MOT Centre in London.">
+  <WordPressCaseStudy name="Auto MOT Centre"
+    title="Auto MOT Centre: connecting appointments and orders."
+    lead="WordPress technical support for an MOT booking journey, from a customer choosing a slot to WooCommerce order confirmation and measurement."
+    website="https://www.automotcentre.com/mot-booking/"
+    websiteLabel="View public booking page"
+    challenge="An appointment workflow spans the booking form, checkout and order records. A form start or button click alone does not establish that a customer completed the next stage."
+    approach="Worked on the existing WordPress booking integration and WooCommerce journey rather than rebuilding the site. Separated booking stages and service purchase signals, while preserving existing records and functionality."
+    scope={['WordPress and PHP plugin development','WooCommerce orders and checkout','Appointment workflow diagnostics','Google Tag Manager and GA4']}
+    work={[
+      {title:'Appointment and checkout flow',description:'Worked on the appointment handoff to checkout and order-received stage to support the service booking process.'},
+      {title:'Booking administration',description:'Technical work on appointment management and order linkage, including diagnosing mismatches between appointment and order records.'},
+      {title:'Conversion measurement',description:'Configured separate booking and purchase signals in Tag Manager and Analytics to avoid treating form starts as completed orders.'}
+    ]}
+    evidence="The public MOT booking page is accessible and displays the slot-selection journey. This is evidence of the visible workflow, not a claim about bookings generated, advertising returns or every checkout path. No customer records are shown."
+  />
+</SiteLayout>

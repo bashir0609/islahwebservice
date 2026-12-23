@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import WordPressCaseStudy from '../../components/WordPressCaseStudy.astro';
+export const prerender = true;
+---
+<SiteLayout title="E12 Autos | WordPress Theme and Technical Support Case Study" description="WordPress custom-theme compatibility, troubleshooting, services content and technical website maintenance work for E12 Autos in Manor Park.">
+  <WordPressCaseStudy name="E12 Autos"
+    title="E12 Autos: maintaining an established WordPress site."
+    lead="Technical support for a garage website with a custom theme, service pages and appointment enquiry links."
+    website="https://www.e12autos.com/"
+    websiteLabel="View public website"
+    challenge="An established WordPress website needs its service information, navigation and customer enquiry paths to stay usable as themes, plugins and JavaScript libraries change."
+    approach="Worked with the existing custom theme and WordPress setup. Investigated compatibility issues and made targeted changes to the site, rather than replacing working design and functionality."
+    scope={['WordPress custom theme maintenance','PHP and JavaScript compatibility','On-page and technical SEO','Service content and appointment enquiries']}
+    work={[
+      {title:'Theme-script troubleshooting',description:'Investigated a legacy navigation-script compatibility issue and prepared the targeted compatibility correction.'},
+      {title:'Service content and usability',description:'Maintained and improved service pages and blog content, keeping the garage’s location and customer enquiry routes clear.'},
+      {title:'Technical website care',description:'Reviewed website performance, structured page content and search visibility while preserving the existing theme and customer-facing functionality.'}
+    ]}
+    evidence="The public website is accessible and displays the garage's services and appointment link. No unverified speed score, search ranking or lead-volume improvement is claimed."
+  />
+</SiteLayout>

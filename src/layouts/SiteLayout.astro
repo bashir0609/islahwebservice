@@ -15,7 +15,7 @@ const websiteId = origin + '/#website';
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': organizationId, name: 'Islah Web Service', description: 'WordPress technical support and complete digital operations, with specialist research and outbound services.', url: origin, logo: origin + '/Islah-logo.png' },
+    { '@type': 'Organization', '@id': organizationId, name: 'Islah Web Service', description: 'WordPress technical support and complete digital operations, with specialist research and outbound services.', url: origin, logo: origin + '/Islah-logo.png', founder: { '@id': origin + '/authors/bashir-ahmed#person' } },
     { '@type': 'WebSite', '@id': websiteId, name: 'Islah Web Service', url: origin, publisher: { '@id': organizationId } },
     { '@type': 'WebPage', '@id': canonical + '#webpage', name: title, description, url: canonical, isPartOf: { '@id': websiteId }, ...(serviceName ? { mainEntity: { '@id': canonical + '#service' } } : {}) },
     ...(serviceName ? [{ '@type': 'Service', '@id': canonical + '#service', name: serviceName, description, url: canonical, provider: { '@id': organizationId } }] : []),

@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import TechnologyProject from '../../components/TechnologyProject.astro';
+export const prerender = true;
+---
+<SiteLayout title="SuiteHelm SaaS Marketing Workspace Case Study" description="SuiteHelm is a marketing workspace developed by Islah Web Service for authorized Google Search Console, GA4, Ads and Tag Manager workflows.">
+<TechnologyProject name="SuiteHelm" headline="SuiteHelm: connected marketing operations." lead="A SaaS application that brings authorized Google marketing products into a shared workspace, with reporting, MCP-connected AI workflows and controlled action reviews." challenge="Marketing teams often work across disconnected dashboards and account permissions. SuiteHelm is designed to connect customer-authorized Google products and keep reporting and supported management operations tied to the selected website and account." tech={['TypeScript and Cloudflare Workers','Google Search Console, Analytics 4, Ads and Tag Manager APIs','OAuth authorization and tenant-aware workspace design','Model Context Protocol (MCP) tools']} work={[
+{title:'Connected reporting',description:'Property-specific Search Console, GA4, Google Ads and GTM views bring the relevant account context into one workspace.'},
+{title:'MCP integration',description:'Supported operations can be exposed to connected AI clients; sensitive changes use review and approval workflows.'},
+{title:'WordPress connection',description:'Separately enrolled WordPress installations connect through the SuiteHelm WP MCP plugin, with site-admin-controlled permissions.'}
+]} evidence="The public workspace and project documentation describe the connected platform and its current scope. SuiteHelm is actively developed; this is a development case study, not a claim about commercial readiness, customer totals, uptime or marketing results." link="https://suitehelm.cold-bar-a065.workers.dev/" linkLabel="Explore the SuiteHelm public site" repo="https://github.com/bashir0609/suitehelm" services={[{href:'/analytics-conversion-tracking',label:'Analytics and conversion tracking'},{href:'/google-ads-management',label:'Google Ads management'},{href:'/digital-operations-support',label:'Digital operations support'}]} />
+</SiteLayout>

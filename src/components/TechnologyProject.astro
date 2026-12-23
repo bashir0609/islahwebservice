@@ -1,0 +1,16 @@
+---
+import '../styles/digital-operations.css';
+interface Props { name:string; headline:string; lead:string; challenge:string; work:{title:string;description:string}[]; tech:string[]; evidence:string; link:string; linkLabel:string; repo:string; services:{href:string;label:string}[]; }
+const {name,headline,lead,challenge,work,tech,evidence,link,linkLabel,repo,services}=Astro.props;
+const url = new URL(Astro.url.pathname,'https://www.islahwebservice.com').href;
+const article={'@context':'https://schema.org','@type':'Article','@id':url+'#project',headline,description:lead,url,mainEntityOfPage:{'@id':url+'#webpage'},author:{'@id':'https://www.islahwebservice.com/#organization'},publisher:{'@id':'https://www.islahwebservice.com/#organization'},about:{'@type':'SoftwareApplication',name,url:link}};
+---
+<script type="application/ld+json" set:html={JSON.stringify(article).replaceAll('<','\\u003c')} />
+<div class="ops-inner container">
+  <nav class="ops-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/portfolio">Portfolio</a><span>/</span><span aria-current="page">{name}</span></nav>
+  <header class="ops-page-hero"><p class="ops-kicker">SOFTWARE DEVELOPMENT / {name}</p><h1>{headline}</h1><p class="ops-lead">{lead}</p><div class="ops-actions"><a class="ops-button" href={link} rel="external">{linkLabel} ↗</a><a class="ops-button secondary" href={repo} rel="external">Review source documentation ↗</a></div></header>
+  <section class="ops-section ops-service-content"><div><p class="ops-kicker">THE CHALLENGE</p><h2>A practical business workflow.</h2><p>{challenge}</p><p>Developed by Islah Web Service. Meet <a href="/authors/bashir-ahmed">Bashir Ahmed</a> or review <a href="/portfolio">other projects</a>.</p></div><aside class="ops-scope"><p class="ops-kicker">TECHNOLOGY AND SCOPE</p><ul>{tech.map(item=><li>{item}</li>)}</ul><strong>Independent software product</strong></aside></section>
+  <section class="ops-section"><p class="ops-kicker">IMPLEMENTED WORK</p><h2>What the project demonstrates.</h2><div class="ops-card-grid">{work.map(item=><article class="ops-card"><h3>{item.title}</h3><p>{item.description}</p></article>)}</div><p class="ops-boundary"><strong>Evidence and boundaries:</strong> {evidence}</p></section>
+  <section class="ops-final"><div><p class="ops-kicker">RELATED SERVICES</p><h2>Need similar functionality?</h2><p>{services.map((s,index)=><>{index>0 && ' · '}<a href={s.href} class="project-service-link">{s.label}</a></>)}</p></div><a class="ops-button" href={services[0].href+'#service-enquiry'}>Discuss your project ↗</a></section>
+</div>
+<style>.project-service-link{color:inherit;text-decoration:underline}</style>

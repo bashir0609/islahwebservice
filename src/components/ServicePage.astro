@@ -4,6 +4,7 @@ import Breadcrumb from './Breadcrumb.astro';
 import Button from './Button.astro';
 import FAQ from './FAQ.astro';
 import ServiceEnquiry from './ServiceEnquiry.astro';
+import ServiceKnowledge from './ServiceKnowledge.astro';
 import {serviceFunnels, type FunnelSlug} from '../data/service-funnels';
 import type { ServiceDetail } from '../data/page-details';
 
@@ -112,6 +113,7 @@ const related = detail.relatedSlugs
       </aside>
     </section>
 
+    <ServiceKnowledge slug={funnelSlug} title={service.title} />
     <section class="service-section" aria-labelledby="challenges-title">
       <div class="section-intro">
         <p class="eyebrow">WHO THIS HELPS</p>

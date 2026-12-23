@@ -4,6 +4,7 @@ import Breadcrumb from './Breadcrumb.astro';
 import Button from './Button.astro';
 import FAQ from './FAQ.astro';
 import ServiceEnquiry from './ServiceEnquiry.astro';
+import ServiceKnowledge from './ServiceKnowledge.astro';
 import type {FunnelSlug} from '../data/service-funnels';
 import type { OfferDetail } from '../data/offers';
 
@@ -34,6 +35,7 @@ const { offer } = Astro.props;
       </aside>
     </section>
 
+    <ServiceKnowledge slug={offer.slug as FunnelSlug} title={offer.title} />
     <section class="offer-section" aria-labelledby="scope-title">
       <div class="section-intro">
         <p class="eyebrow">SCOPE OF WORK</p>

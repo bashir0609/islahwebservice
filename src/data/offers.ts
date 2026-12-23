@@ -147,7 +147,7 @@ export const offers: Record<string, OfferDetail> = {
   'ongoing-management': {
     slug: 'ongoing-management',
     eyebrow: 'RECURRING ENGAGEMENT',
-    title: 'Ongoing Campaign Management',
+    title: 'Ongoing Outbound Management',
     headline: 'Managed B2B Email Outreach, From Prospect Research to Qualified Conversations',
     description:
       'We continuously identify suitable prospects, maintain the agreed outreach infrastructure, prepare and manage approved email campaigns, monitor replies, improve targeting and provide performance reporting.',

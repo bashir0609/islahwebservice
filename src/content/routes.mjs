@@ -3,7 +3,7 @@ export const STATIC_PUBLIC_PATHS = Object.freeze([
   '/campaign-management', '/cold-email-marketing', '/contact', '/contact-enrichment',
   '/email-infrastructure', '/free-consultation', '/industries', '/industries/msp',
   '/industries/professional-services', '/industries/real-estate', '/industries/recruitment',
-  '/industries/saas', '/ongoing-management', '/one-time-setup', '/portfolio', '/portfolio/enflow', '/portfolio/auto-mot-centre', '/portfolio/e12-autos', '/pricing',
+  '/industries/saas', '/ongoing-management', '/one-time-setup', '/portfolio', '/portfolio/enflow', '/portfolio/auto-mot-centre', '/portfolio/e12-autos', '/portfolio/suitehelm', '/portfolio/suitehelm-wp-mcp', '/pricing',
   '/privacy-policy', '/request-sample', '/services', '/terms',
   '/wordpress-technical-support', '/wordpress-design-development', '/wordpress-plugin-development', '/woocommerce-support', '/website-performance', '/technical-seo', '/analytics-conversion-tracking', '/google-ads-management', '/digital-operations-support',
 ]);

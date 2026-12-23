@@ -80,7 +80,7 @@ const descriptions: Record<string, string> = {
 const description = operation?.intro ?? coreMeta?.description ?? offer?.metaDescription ?? service?.metaDescription ?? service?.summary ?? enquiry?.description ?? descriptions[slug!];
 const portfolioRecords = slug === 'portfolio' ? await listOfflinePublishedPortfolio() : [];
 ---
-<SiteLayout title={title} description={description} serviceName={operation?.title ?? service?.title}>
+<SiteLayout title={title} description={description} serviceName={operation?.title ?? offer?.title ?? service?.title}>
 {opsMode ? <OperationsPage mode={opsMode} service={operation}>
   {opsMode === 'services' && <details class="ops-archive" open><summary>Additional services: prospect research, enrichment and cold email ↗</summary>
     <section class="section compact">

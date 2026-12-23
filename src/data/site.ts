@@ -48,7 +48,7 @@ export const services: ServiceItem[] = [
     title: 'B2B Prospect Research',
     category: 'Data Foundation & Standalone Service',
     pending: false,
-    metaTitle: 'Manual B2B Lead List Building & Prospect Research | Islah',
+    metaTitle: 'Manual B2B Lead List Building & Prospect Research',
     metaDescription: 'Order custom, manually researched B2B lead lists with decision-maker research, business email checks and source notes. Review a sample before scaling.',
     summary: 'Find companies and verified decision-makers against a brief tailored to your sales process.',
     headline: 'B2B Prospect Research & Custom Lead List Building',

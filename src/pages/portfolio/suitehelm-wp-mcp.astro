@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import TechnologyProject from '../../components/TechnologyProject.astro';
+export const prerender = true;
+---
+<SiteLayout title="SuiteHelm WP MCP WordPress Plugin Case Study" description="Explore the SuiteHelm WP MCP connector: WordPress plugin development, site-admin permissions and controlled content and maintenance workflows.">
+<TechnologyProject name="SuiteHelm WP MCP" headline="SuiteHelm WP MCP: WordPress connected to AI tools." lead="A WordPress plugin designed to connect an installed website to the SuiteHelm SaaS workspace and supported AI tools through MCP, without requiring the website owner's hosting credentials." challenge="Website owners need an alternative to repeatedly sharing administrator passwords or depending on a browser session. A connector must distinguish authorized site operations from capabilities it does not support." tech={['WordPress plugin architecture and PHP','Native WordPress capabilities and permission checks','Outbound HTTPS and scoped connector enrollment','Model Context Protocol through the SuiteHelm workspace']} work={[
+{title:'Installed-site connection',description:'The plugin provides site enrollment and administrators manage the permissions available to the connected workflow. Each installed instance is scoped to its own website.'},
+{title:'Content and diagnostics',description:'The project supports controlled content workflows and website diagnostics; operations depend on the installed version and administrator permissions.'},
+{title:'Maintenance and builder workflows',description:'Development includes maintenance inventory and theme/plugin package workflows with explicit scope. Package creation is not the same as unrestricted live installation or editing.'}
+]} evidence="The plugin repository documents the installed-site-only boundary and release candidate downloads. This is a development project with evolving operation coverage, not a statement that every WordPress operation is supported or that directory approval has been granted." link="https://suitehelm.cold-bar-a065.workers.dev/wordpress/public" linkLabel="Explore the WordPress workspace" repo="https://github.com/bashir0609/suitehelmWP" services={[{href:'/wordpress-plugin-development',label:'Custom WordPress plugins'},{href:'/wordpress-technical-support',label:'WordPress technical support'},{href:'/digital-operations-support',label:'Ongoing operations'}]} />
+</SiteLayout>

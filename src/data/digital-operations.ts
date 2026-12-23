@@ -17,7 +17,7 @@ export const operations = [
   },
   {
     "id": "wordpress-design-development",
-    "title": "Website design & custom themes",
+    "title": "WordPress website design & custom themes",
     "group": "Website engineering",
     "mark": "02",
     "tag": "Design & build",
@@ -33,7 +33,7 @@ export const operations = [
   },
   {
     "id": "wordpress-plugin-development",
-    "title": "Custom plugins & integrations",
+    "title": "Custom WordPress plugins & integrations",
     "group": "Website engineering",
     "mark": "03",
     "tag": "Development",
@@ -65,7 +65,7 @@ export const operations = [
   },
   {
     "id": "website-performance",
-    "title": "Website speed & reliability",
+    "title": "WordPress speed & reliability",
     "group": "Website engineering",
     "mark": "05",
     "tag": "Performance",
@@ -113,7 +113,7 @@ export const operations = [
   },
   {
     "id": "google-ads-management",
-    "title": "Google Ads & paid search",
+    "title": "Google Ads management & paid search",
     "group": "Growth & measurement",
     "mark": "08",
     "tag": "Paid search",
@@ -166,7 +166,16 @@ export const operationsProjects = [
     "label": "Marketing analytics · SaaS · MCP",
     "description": "An integrated marketing workspace for connected Google products and WordPress site management, with authorization and approval workflows.",
     "href": "https://suitehelm.cold-bar-a065.workers.dev/",
-    "link": "Explore public website"
+    "link": "Explore public website",
+    "detailsHref": "/portfolio/suitehelm"
+  },
+  {
+    "title": "SuiteHelm WP MCP",
+    "label": "WordPress · PHP · MCP",
+    "description": "Installed-site WordPress connector with administrator-controlled permissions and scoped content and diagnostics workflows.",
+    "href": "https://suitehelm.cold-bar-a065.workers.dev/wordpress/public",
+    "link": "Explore WordPress workspace",
+    "detailsHref": "/portfolio/suitehelm-wp-mcp"
   },
   {
     "title": "Enflow",

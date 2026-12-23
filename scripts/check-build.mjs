@@ -94,9 +94,9 @@ const rssPaths = [...rss.matchAll(/<guid isPermaLink="true">https:\/\/www\.islah
 const {manifest} = await exportContent();
 const publishedBlogs = manifest.records.filter(record => record.type === 'blogPost' && record.sourceStatus === 'published');
 const draftBlogs = manifest.records.filter(record => record.type === 'blogPost' && record.sourceStatus === 'draft');
-assert.equal(publishedBlogs.length, 33, 'confirmed published blog count changed; reconcile before build');
+assert.equal(publishedBlogs.length, 36, 'confirmed published blog count changed; reconcile before build');
 for (const slug of ['account-based-research-guide','how-to-define-prospect-research-criteria','professional-services-lead-generation-guide']) assert.ok(publishedBlogs.some(record=>record.slug===slug), `Restored article missing: ${slug}`);
-for (const slug of ["fix-wordpress-critical-error","diagnose-wordpress-plugin-theme-conflicts","wordpress-website-broken-after-update","woocommerce-checkout-not-working","wordpress-contact-form-not-sending-emails"]) assert.ok(publishedBlogs.some(record=>record.slug===slug), `WordPress article missing: ${slug}`);
+for (const slug of ["fix-wordpress-critical-error","diagnose-wordpress-plugin-theme-conflicts","wordpress-website-broken-after-update","woocommerce-checkout-not-working","wordpress-contact-form-not-sending-emails","wordpress-contact-form-shortcode-showing-text","wordpress-mobile-menu-not-working","wordpress-appointment-whatsapp-notifications"]) assert.ok(publishedBlogs.some(record=>record.slug===slug), `WordPress article missing: ${slug}`);
 assert.equal(rssPaths.length, publishedBlogs.length, 'RSS item count');
 for (const record of publishedBlogs) {
   const path = `/blog/${record.slug}`;

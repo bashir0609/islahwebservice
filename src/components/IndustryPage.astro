@@ -1,4 +1,5 @@
 ---
+import SpecialistContext from './SpecialistContext.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import Button from './Button.astro';
 import FAQ from './FAQ.astro';
@@ -29,9 +30,10 @@ const { industry, detail } = Astro.props;
     <!-- Hero Section -->
     <section class="industry-hero" aria-labelledby="industry-title">
       <div>
-        <p class="eyebrow">{industry.title.toUpperCase()} · B2B OUTBOUND &amp; LEAD GENERATION</p>
+        <p class="eyebrow">{industry.title.toUpperCase()} · SPECIALIST B2B RESEARCH</p>
         <h1 id="industry-title">{industry.headline}</h1>
         <p class="industry-lead">{detail.heroText}</p>
+        <SpecialistContext />
         <div class="actions hero-actions">
           <Button href="/one-time-setup">Request One-Time Setup</Button>
           <Button href="/ongoing-management" variant="secondary">Discuss Ongoing Management</Button>

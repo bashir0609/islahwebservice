@@ -8,7 +8,7 @@ import { operations } from '../data/digital-operations';
       <a href="/" class="brand" aria-label="Islah Web Service home">
         <img class="brand-logo" src="/Islah-logo-90.png" srcset="/Islah-logo-90.png 90w, /Islah-logo-180.png 180w, /Islah-logo.png 300w" sizes="90px" width="300" height="100" alt="Islah Web Service" />
       </a>
-      <p>WordPress engineering and complete digital operations support, including SEO, analytics, Google Ads and established prospect research and cold email services.</p>
+      <p>Our primary focus is WordPress technical support: troubleshooting, custom development and ongoing website care. We also handle SEO, analytics and Google Ads as part of complete digital operations. Prospect research and cold email remain available as specialist services.</p>
       <nav aria-label="Profiles">
         <a href="https://github.com/bashir0609" rel="external">Bashir Ahmed on GitHub ↗</a>
         <a href="https://www.linkedin.com/in/bashir0609" rel="external">LinkedIn ↗</a>
@@ -16,13 +16,13 @@ import { operations } from '../data/digital-operations';
       </nav>
     </div>
     <div>
-      <h2>Digital Operations</h2>
+      <h2>WordPress &amp; Digital Operations</h2>
       <nav aria-label="Digital operations services">
         {operations.map(item => <a href={'/' + item.id}>{item.title}</a>)}
       </nav>
     </div>
     <div>
-      <h2>Research &amp; Outbound</h2>
+      <h2>Additional Research &amp; Outbound Services</h2>
       <nav aria-label="Research and outbound services">
         {services.map(service => <a href={'/' + service.slug}>{service.title}</a>)}
         <a href="/one-time-setup">One-Time Outbound Setup</a><a href="/ongoing-management">Ongoing Management</a><a href="/industries">Research by industry</a>

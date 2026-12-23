@@ -1,4 +1,5 @@
 ---
+import SpecialistContext from './SpecialistContext.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import Button from './Button.astro';
 import FAQ from './FAQ.astro';
@@ -85,9 +86,10 @@ const related = detail.relatedSlugs
 
     <section class="service-hero" aria-labelledby="service-title">
       <div class="service-hero-copy">
-        <p class="eyebrow">{service.category.toUpperCase()}</p>
+        <p class="eyebrow">ADDITIONAL SPECIALIST SERVICE · {service.category.toUpperCase()}</p>
         <h1 id="service-title">{service.headline}</h1>
         <p class="service-lead">{service.intro}</p>
+        <SpecialistContext />
         <div class="actions">
           <Button href={cta.href}>{cta.label}</Button>
           <Button href={cta.secondaryHref} variant="secondary">{cta.secondaryLabel}</Button>

@@ -1,5 +1,6 @@
 ---
 import EditorialLayout from './EditorialLayout.astro';
+import SpecialistContext from '../components/SpecialistContext.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import {renderMarkdown} from './markdown.mjs';
 interface EditorialRecord {
@@ -28,7 +29,8 @@ const breadcrumbSchema = {
     <Breadcrumb items={[{label, href: `/${collection}`}, {label: record?.title ?? title}]} />
     {record ? <article class="section compact">
       <header class="page-hero">
-        <p class="eyebrow">{label}</p><h1>{record.title}</h1>
+        <p class="eyebrow">{collection === 'blog' ? 'RESEARCH & OUTBOUND LIBRARY' : 'RESEARCH PORTFOLIO'}</p><h1>{record.title}</h1>
+        <SpecialistContext />
         {record.excerpt && <p>{record.excerpt}</p>}
         {record.author && <p>{record.author === "Bashir Ahmed" ? <a href="/authors/bashir-ahmed">{record.author}</a> : record.author}</p>}
         {record.publishedAt && <p><time datetime={record.publishedAt}>{new Date(record.publishedAt).toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric", timeZone:"UTC"})}</time></p>}
@@ -36,8 +38,8 @@ const breadcrumbSchema = {
       {record.image?.source && <figure><img src={record.image.source} alt={record.image.alt ?? (collection === 'portfolio' ? record.title : '')} loading="lazy" decoding="async" />{record.image.caption && <figcaption>{record.image.caption}</figcaption>}{record.image.attribution && <p>{record.image.attribution}</p>}</figure>}
       {collection === 'portfolio' && record.results?.length && <section class="published-summary" aria-labelledby="published-summary-title"><p class="eyebrow">PUBLISHED PROJECT SUMMARY</p><h2 id="published-summary-title">Recorded deliverable details</h2><ul>{record.results.map(result => <li>{result}</li>)}</ul><p>These details describe this specific project and do not guarantee equivalent results for other engagements.</p></section>}
       <div class="editorial-body" set:html={renderMarkdown(record.markdown)} />
-      {collection === 'blog' && <aside class="article-next-step"><p class="eyebrow">TURN THE GUIDANCE INTO A CLEAR BRIEF</p><h2>Need the research behind your next outreach project?</h2><p>Request a criteria-led prospect sample, or explore the difference between building a new account list and enriching records you already have.</p><div class="actions"><a class="button primary" href="/request-sample">Request a Prospect Sample</a><a class="button secondary" href="/services">Compare Services</a></div></aside>}
-      {collection === 'portfolio' && <aside class="article-next-step" aria-labelledby="project-next-step"><p class="eyebrow">PLAN YOUR OWN RESEARCH PROJECT</p><h2 id="project-next-step">Need a prospect list tailored to your target market?</h2><p>Share your target industries, locations, decision-maker roles and required fields. Review a free prospect sample before agreeing the scope of a larger research project.</p><div class="actions"><a class="button primary" href="/request-sample">Request a Free Prospect Sample</a><a class="button secondary" href="/pricing">Compare Engagement Models</a></div><p><a class="text-link" href="/b2b-prospect-research">Explore B2B lead list building</a></p></aside>}
+      {collection === 'blog' && <aside class="article-next-step"><p class="eyebrow">TECHNICAL SUPPORT &amp; SPECIALIST RESEARCH</p><h2>Need help with your website or digital operations?</h2><p>Get WordPress technical support, technical SEO, analytics or Google Ads assistance. For a research-specific project, you can still request a criteria-led prospect sample.</p><div class="actions"><a class="button primary" href="/wordpress-technical-support">Explore WordPress Support</a><a class="button secondary" href="/request-sample">Request a Prospect Sample</a></div></aside>}
+      {collection === 'portfolio' && <aside class="article-next-step" aria-labelledby="project-next-step"><p class="eyebrow">PLAN YOUR NEXT PROJECT</p><h2 id="project-next-step">Need technical support or specialist research?</h2><p>Our main focus is WordPress technical support and complete digital operations. If this research case study matches your needs, the specialist research service remains available.</p><div class="actions"><a class="button primary" href="/wordpress-technical-support">Explore WordPress Support</a><a class="button secondary" href="/request-sample">Request a Free Prospect Sample</a></div><p><a class="text-link" href="/portfolio">Explore our website and SaaS projects</a></p></aside>}
       {record.attribution && <p>{record.attribution}</p>}
     </article> : <section class="page-hero"><h1>{title}</h1><p>{unavailable ? 'Please try again later.' : 'This published page could not be found.'}</p><a class="text-link" href={`/${collection}`}>Return to {label}</a></section>}
   </div>

@@ -26,3 +26,14 @@ test('legacy research and outbound pricing remains directly accessible',()=>{
 });
 
  test('Enflow is featured as a software project with its own sitemap route',()=>{const project=operationsProjects.find(item=>item.title==='Enflow');assert.ok(project);assert.equal(project.href,'https://www.enflow.click/');assert.equal(project.detailsHref,'/portfolio/enflow');assert.ok(STATIC_PUBLIC_PATHS.includes(project.detailsHref));assert.ok(readFileSync('src/pages/portfolio/enflow.astro','utf8').includes(project.href));assert.ok(readFileSync('src/components/OperationsProjects.astro','utf8').includes('project.detailsHref'));});
+
+test('every standard and editorial page shares a visible WordPress-first header and footer',()=>{
+  for(const p of ['src/layouts/SiteLayout.astro','src/content/EditorialLayout.astro']){
+    const layout=readFileSync(p,'utf8'); assert.ok(layout.includes('<SiteHeader />'));assert.ok(layout.includes('<SiteFooter />'));
+  }
+  const header=readFileSync('src/components/SiteHeader.astro','utf8');assert.ok(header.includes('href="/wordpress-technical-support">WordPress technical support'));assert.ok(header.includes('WordPress Support'));
+  for(const p of ['src/components/ServicePage.astro','src/components/OfferPage.astro','src/components/IndustryPage.astro','src/content/Detail.astro','src/pages/[slug].astro']){
+    assert.ok(readFileSync(p,'utf8').includes('SpecialistContext'),p);
+  }
+  const blog=readFileSync('src/pages/blog/index.astro','utf8');assert.ok(blog.includes('OUR PRIMARY FOCUS'));assert.ok(blog.includes('SPECIALIST RESEARCH LIBRARY'));assert.ok(blog.includes('posts.map'));
+});

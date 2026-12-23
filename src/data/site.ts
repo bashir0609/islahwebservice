@@ -284,7 +284,7 @@ export const enquiryPages = [
     kind: 'contact',
     metaTitle: 'Contact | WordPress & Digital Operations Support | Islah Web Service',
     title: 'Tell us what you need help with.',
-    description: 'Share your website issue, development project, SEO, analytics, paid search or digital operations requirements. Prospect research and outbound support enquiries are also welcome.',
+    description: 'Share your WordPress technical issue, website development project, SEO, analytics, paid search or digital operations requirements. Prospect research and outbound support enquiries are also welcome.',
     tips: ['Your website URL and the issue or goal', 'What you have tried so far, if relevant', 'The service you need and desired timeline'],
   },
   {
@@ -299,8 +299,8 @@ export const enquiryPages = [
     slug: 'free-consultation',
     kind: 'consultation',
     metaTitle: 'Request a WordPress & Digital Operations Consultation | Islah Web Service',
-    title: 'Discuss your digital operations project.',
-    description: 'Tell us about the problem you want to fix or the project you want to build. We will review your requirements and follow up to agree the scope.',
+    title: 'Discuss your WordPress or digital operations project.',
+    description: 'Tell us about the WordPress error, website improvement or wider digital operations project you need help with. We will review your requirements and follow up to agree the scope.',
     tips: ['Website URL or current systems', 'The problem, required change, or marketing goal', 'Timeline and any relevant access constraints'],
   },
 ] as const;

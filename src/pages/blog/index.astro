@@ -4,16 +4,17 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import {listOfflinePublishedBlogs} from '../../content/offline.mjs';
 const posts = await listOfflinePublishedBlogs();
 ---
-<SiteLayout title="B2B Prospect Research & Outbound Blog | Islah Web Service" description="Practical guides to B2B prospect research, contact enrichment, email verification, and outbound sales data quality from Islah Web Service.">
+<SiteLayout title="WordPress & Digital Operations Resources | Islah Web Service" description="Find WordPress technical support resources, website performance, SEO and conversion tracking services, plus our established B2B research and outbound guides.">
   <div class="container">
     <Breadcrumb items={[{label: 'Blog'}]} />
     <header class="page-hero">
       <p class="eyebrow">THE ISLAH JOURNAL</p>
-      <h1>B2B Prospect Research & Outbound Lead Generation Guides</h1>
-      <p>Practical guides and actionable insights for B2B prospect research, contact enrichment, email verification, and outbound sales strategy.</p>
+      <h1>WordPress &amp; digital operations resources.</h1>
+      <p>Start with technical support, website performance, technical SEO and marketing measurement. Our existing research and outbound guides remain available in the library below.</p>
     </header>
+    <section class="section compact" aria-labelledby="technical-resources"><div class="section-heading"><div><p class="eyebrow">OUR PRIMARY FOCUS</p><h2 id="technical-resources">Find technical support for your website.</h2></div><p>Explore the issues we diagnose and the work we can undertake.</p></div><div class="grid three blog-grid"><article class="card blog-card"><h3><a href="/wordpress-technical-support">WordPress technical support</a></h3><p>Plugin conflicts, PHP errors, broken pages, forms and update issues.</p><a class="text-link" href="/wordpress-technical-support">View support ↗</a></article><article class="card blog-card"><h3><a href="/website-performance">Website performance</a></h3><p>Speed and reliability, mobile performance, caching and Core Web Vitals.</p><a class="text-link" href="/website-performance">View performance support ↗</a></article><article class="card blog-card"><h3><a href="/technical-seo">On-page &amp; technical SEO</a></h3><p>Indexing, crawlability, page structure, and search visibility.</p><a class="text-link" href="/technical-seo">View SEO support ↗</a></article></div><p><a class="text-link" href="/services">Explore all digital operations services ↗</a></p></section>
     <section class="section compact" aria-labelledby="published-guides">
-      <div class="section-heading"><div><p class="eyebrow">PUBLISHED GUIDES</p><h2 id="published-guides">Research notes and field guides.</h2></div><p>{posts.length} published articles are available.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">SPECIALIST RESEARCH LIBRARY</p><h2 id="published-guides">Research and outbound field guides.</h2></div><p>{posts.length} published articles are available.</p></div>
       <div class="grid three blog-grid">
         {posts.map(post => <article class="card blog-card">
           <p class="eyebrow">{post.tags.slice(0, 2).join(' · ') || 'Prospect research'}</p>

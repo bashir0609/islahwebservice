@@ -521,3 +521,11 @@ body.page-canvas-layout .site-footer { width: min(1310px, calc(100% - 56px)); ma
 @media (max-width: 680px) {
   .credibility-grid .text-link { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* Keep the technical-support positioning visible in both full and editorial layouts. */
+.header-positioning{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 9px;max-width:1080px;margin:9px auto 0;padding:0 12px;font-size:12px;line-height:1.5;color:#535654;text-align:center}
+.header-positioning a{font-weight:750;color:#a72b09;text-decoration:none;min-height:24px;display:inline-flex;align-items:center}
+.header-positioning a:hover{text-decoration:underline}
+.specialist-context{font-size:15px;line-height:1.65;color:#535654;border-left:3px solid #ff4d1c;padding:10px 14px;margin:18px 0;background:#fff8f3;max-width:68ch}
+.specialist-context a{color:#a72b09;font-weight:700}
+@media(max-width:680px){.header-positioning{font-size:11px;gap:0 6px;padding-inline:4px}.header-positioning a{min-height:28px}.header-positioning-divider{display:none}.header-positioning>span:last-child{flex-basis:100%}}
